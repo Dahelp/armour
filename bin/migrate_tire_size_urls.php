@@ -12,7 +12,12 @@ foreach($tables as $table){$columns[$table]=$db->query('SHOW COLUMNS FROM '.$tab
 $mapFile=ROOT.'/resources/repairs/tire-size-redirects.json';
 $beforeMap=is_file($mapFile)?file_get_contents($mapFile):null;
 $map=$beforeMap!==null?json_decode($beforeMap,true,512,JSON_THROW_ON_ERROR):[];
-$undo=[];$changedUrls=[];$unicode=['filter_values'=>0,'product_names'=>0,'technical_sizes'=>0];$links=0;
+$undo=[];$changedUrls=[];$unicode=['filter_values'=>0,'product_names'=>0,'technical_sizes'=>0,'text_fields'=>0];$links=0;
+$latinText=static function(string $text):string {
+    $parts=preg_split('~(<(?:script|style)\b[^>]*>.*?</(?:script|style)>|<[^>]+>)~is',$text,-1,PREG_SPLIT_DELIM_CAPTURE);
+    foreach($parts as &$part)if(!str_starts_with($part,'<'))$part=\app\services\TireSizeUrl::latinSeparator($part);
+    return implode('',$parts);
+};
 $write=function(string $table,array $row,array $fields)use($db,&$undo){
     if(!$fields)return;
     $db->prepare("INSERT IGNORE INTO {$table}_backup_sizeurls_20261130 SELECT * FROM $table WHERE id=?")->execute([$row['id']]);
@@ -51,16 +56,15 @@ try{
         $write('attribute_value',$row,$fields);
     }
     foreach(['product','product_attribute','category','attribute_group','attribute_value','contents'] as $table){
-        $textFields=array_values(array_intersect($columns[$table],['content','seo_content','description']));
-        if($table==='product')$textFields[]='name';
+        $textFields=array_values(array_intersect($columns[$table],['content','seo_content','description','title','seo_title','seo_description','keywords','seo_keywords','name']));
         if($table==='product_attribute')$textFields=['attribute_text'];
         foreach($db->query('SELECT * FROM '.$table)->fetchAll() as $row){
             $fields=[];
             foreach($textFields as $field){
                 $text=(string)$row[$field];$result=$text;
-                if(($table==='product'&&$field==='name')||($table==='product_attribute'&&in_array($row['attribute_id'],$sizeAttributes))){
-                    $result=\app\services\TireSizeUrl::latinSeparator($result);
-                    if($result!==$text)$unicode[$table==='product'?'product_names':'technical_sizes']++;
+                if($table!=='product_attribute'||in_array($row['attribute_id'],$sizeAttributes)){
+                    $result=$latinText($result);
+                    if($result!==$text)$unicode[$table==='product_attribute'?'technical_sizes':($table==='product'&&$field==='name'?'product_names':'text_fields')]++;
                 }
                 if($field!=='name'&&$field!=='attribute_text')foreach($map as $old=>$new){
                     foreach(array_unique([$old,rawurlencode($old)]) as $variant){
