@@ -19,6 +19,7 @@ class FiltrsController extends AppController{
         $group = \R::getCell('SELECT url_params FROM attribute_group WHERE id = ?', [(int)($data['attr_group_id'] ?? 0)]);
         if (strtolower((string)$group) === 'tiposize' && is_string($data['value'] ?? null)) {
             $data['value'] = \app\services\TireSizeNotation::display(trim($data['value']));
+            $data['alias'] = \app\services\TireSizeUrl::forSave($data['value'],is_string($data['alias']??null)?$data['alias']:'');
         }
         return $data;
     }
@@ -97,7 +98,9 @@ class FiltrsController extends AppController{
 				$last = \R::load('attribute_group', $attr->attr_group_id);
 				$last_controller = App::upFirstLetter($last->url_params);
 				
-				if($data['alias']!=""){
+				if(strtolower((string)$last->url_params)==='tiposize'){
+                    $attr->alias=\app\services\TireSizeUrl::forSave((string)$data['value'],(string)($data['alias']??''));
+                }elseif($data['alias']!=""){
 					$alias_str = AppModel::createAlias('attribute_value', 'alias', $data['alias'], $id);
 					$attr->alias = "".$last->url_params."-".$alias_str."";
 				}else{
@@ -139,7 +142,9 @@ class FiltrsController extends AppController{
 				$last = \R::load('attribute_group', $attr->attr_group_id);
 				$last_controller = App::upFirstLetter($last->url_params);
 				
-				if($data['alias']!=""){
+				if(strtolower((string)$last->url_params)==='tiposize'){
+                    $attr->alias=\app\services\TireSizeUrl::forSave((string)$data['value'],(string)($data['alias']??''));
+                }elseif($data['alias']!=""){
 					$alias_str = AppModel::createAlias('attribute_value', 'alias', $data['alias'], $id);
 					$attr->alias = "".$last->url_params."-".$alias_str."";
 				}else{
