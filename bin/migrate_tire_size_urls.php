@@ -82,4 +82,4 @@ try{
 if(!\ishop\Cache::instance()->clear())throw new RuntimeException('Cache invalidation failed');
 if(!class_exists('R'))class_alias(\RedBeanPHP\R::class,'R');\R::setup($config['dsn'],$config['user'],$config['pass']);
 $count=(new \app\services\SitemapGenerator())->generate();
-echo json_encode(['ok'=>true,'changed_urls'=>count($changedUrls),'cyrillic_fixed'=>$unicode,'updated_links'=>$links,'bindings_preserved'=>true,'sitemap_urls'=>$count,'redirects'=>$map],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
+echo json_encode(['ok'=>true,'changed_urls'=>count($changedUrls),'cyrillic_urls_fixed'=>count(array_filter(array_keys($changedUrls),static fn($path)=>preg_match('/[хХ]/u',$path))),'cyrillic_fixed'=>$unicode,'updated_links'=>$links,'bindings_preserved'=>true,'sitemap_urls'=>$count,'redirects'=>$map],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
