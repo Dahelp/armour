@@ -36,6 +36,7 @@ final class ProductDocumentFacets
     {
         $result=[];
         foreach($facets as $prefix=>$value) {
+            if($prefix==='tiposize')$value=TireSizeNotation::display($value);
             if($prefix==='tire_type'){$s=$this->db->prepare("SELECT id,url_params FROM attribute_group WHERE title=? AND url_params=''");$s->execute(['Тип шин']);}
             else {if(!isset(FilterUrlCanonicalizer::CONTROLLERS[$prefix]))throw new \RuntimeException('Unknown product facet.');$s=$this->db->prepare('SELECT id,url_params FROM attribute_group WHERE url_params=?');$s->execute([$prefix]);}
             $groups=$s->fetchAll(\PDO::FETCH_ASSOC);if(count($groups)!==1)throw new \RuntimeException('Missing or ambiguous filter group: '.$prefix);$group=$groups[0];$groupId=(int)$group['id'];

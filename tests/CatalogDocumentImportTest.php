@@ -67,6 +67,8 @@ $writer->bindSize(774,8,'11.00-20');
 $writer->bindSize(774,8,'11.00-20');
 checkCatalog((int)$db->query('SELECT COUNT(*) FROM attribute_product WHERE product_id=774')->fetchColumn()===2,'Size-only repair must preserve other groups and remain idempotent.');
 checkCatalog((int)$db->query('SELECT COUNT(*) FROM attribute_product WHERE product_id=774 AND attr_id=2')->fetchColumn()===1,'Size-only repair changed the existing brand binding.');
+$writer->bindSize(775,8,'18*7-8');
+checkCatalog($db->query("SELECT value FROM attribute_value WHERE alias='tiposize-18x7-8'")->fetchColumn()==='18x7-8','New size dictionary values must use Latin x.');
 
 // Exercise the real sitemap SQL against registered canonical aliases, including a stale historical URL.
 if(!defined('PATH'))define('PATH','https://techtires.ru');

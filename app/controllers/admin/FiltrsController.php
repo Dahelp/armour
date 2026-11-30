@@ -14,6 +14,15 @@ use ishop\App;
 
 class FiltrsController extends AppController{
 
+    private function normalizeSizeValue(array $data): array
+    {
+        $group = \R::getCell('SELECT url_params FROM attribute_group WHERE id = ?', [(int)($data['attr_group_id'] ?? 0)]);
+        if (strtolower((string)$group) === 'tiposize' && is_string($data['value'] ?? null)) {
+            $data['value'] = \app\services\TireSizeNotation::display(trim($data['value']));
+        }
+        return $data;
+    }
+
     public function groupDeleteAction(){
         $id = $this->getRequestID();
         $count = \R::count('attribute_value', 'attr_group_id = ?', [$id]);
@@ -74,7 +83,7 @@ class FiltrsController extends AppController{
         if(!empty($_POST)){			
             $id = $this->getRequestID(false);
             $attr = new FiltrsAttr();
-            $data = $_POST;			
+            $data = $this->normalizeSizeValue($_POST);
             $attr->load($data);
 			$attr->getImg();
             if(!$attr->validate($data)){
@@ -100,6 +109,7 @@ class FiltrsController extends AppController{
 				/*Url_Alias*/
                 
                 \R::store($attr);
+                \ishop\Cache::instance()->clear();
                 $_SESSION['success'] = 'Изменения сохранены';
                 redirect();
             }
@@ -116,7 +126,7 @@ class FiltrsController extends AppController{
     public function attributeAddAction(){
         if(!empty($_POST)){
             $attr = new FiltrsAttr();
-            $data = $_POST;
+            $data = $this->normalizeSizeValue($_POST);
             $attr->load($data);
 			$attr->getImg();
             if(!$attr->validate($data) || !$attr->checkUnique()){
@@ -141,6 +151,7 @@ class FiltrsController extends AppController{
 				
                 
                 \R::store($attr);
+                \ishop\Cache::instance()->clear();
                 $_SESSION['success'] = 'Атрибут добавлен';
             }
         }
