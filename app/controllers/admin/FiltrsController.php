@@ -18,7 +18,7 @@ class FiltrsController extends AppController{
     {
         $group = \R::getCell('SELECT url_params FROM attribute_group WHERE id = ?', [(int)($data['attr_group_id'] ?? 0)]);
         if (strtolower((string)$group) === 'tiposize' && is_string($data['value'] ?? null)) {
-            $data['value'] = \app\services\TireSizeNotation::display(trim($data['value']));
+            $data['value'] = \app\services\TireSizeNotation::filterValue($data['value']);
             $data['alias'] = \app\services\TireSizeUrl::forSave($data['value'],is_string($data['alias']??null)?$data['alias']:'');
         }
         return $data;
@@ -87,7 +87,7 @@ class FiltrsController extends AppController{
             $data = $this->normalizeSizeValue($_POST);
             $attr->load($data);
 			$attr->getImg();
-            if(!$attr->validate($data)){
+            if(!$attr->validate($data) || !$attr->checkUnique($id)){
                 $attr->getErrors();
                 redirect();
             }

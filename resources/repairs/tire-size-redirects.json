@@ -36,5 +36,7 @@
   "tiposize-33*15.5-16.5": "tiposize-33x15.5-16.5",
   "tiposize-tiposize-13-5-00-6": "tiposize-13x5.00-6",
   "tiposize-tiposize-15-6-00-6": "tiposize-15x6.00-6",
-  "tiposize-tiposize-16-6-50-8": "tiposize-16x6.50-8"
+  "tiposize-tiposize-16-6-50-8": "tiposize-16x6.50-8",
+  "tiposize-20.5-70-16": "tiposize-20.5/70-16",
+  "tiposize-20.5 70-16": "tiposize-20.5/70-16"
 }

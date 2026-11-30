@@ -8,7 +8,7 @@
     const items = [...document.querySelectorAll('[data-size-key]')];
     const count = document.querySelector('[data-size-count]');
     const empty = document.querySelector('[data-size-empty]');
-    const key = value => value.trim().toLowerCase().replace(/[*х×]/g, 'x').replace(/,/g, '.').replace(/\s+/g, '');
+    const key = value => value.trim().toLowerCase().replace(/^20[.,]5\s+70-16$/, '20.5/70-16').replace(/[*х×]/g, 'x').replace(/,/g, '.').replace(/\s+/g, '');
     function filter() {
         if (input.matches(':focus') && composing) return;
         const query = key(input.value);

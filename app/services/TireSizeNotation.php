@@ -6,6 +6,13 @@ namespace app\services;
 /** Presentation/search only: never use this to rewrite a registered URL or source data. */
 final class TireSizeNotation
 {
+    /** Known legacy spelling; spaces inside genuine fractional sizes remain meaningful. */
+    public static function filterValue(string $value): string
+    {
+        $value=self::display(trim($value));
+        return preg_match('/^20[.,]5\h+70-16$/u',$value)?'20.5/70-16':$value;
+    }
+
     public static function display(string $text): string
     {
         return (string)preg_replace('/(?<=\d)\h*[*xXхХ×]\h*(?=\d)/u', 'x', $text);
@@ -21,6 +28,7 @@ final class TireSizeNotation
         if (!self::containsSize($query)) {
             return $query;
         }
+        $query = self::filterValue($query);
         $query = strtr($query, ['*' => 'x', 'X' => 'x', 'х' => 'x', 'Х' => 'x', '×' => 'x', ',' => '.']);
         return (string)preg_replace('/\s+/u', '', $query);
     }

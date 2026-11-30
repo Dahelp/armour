@@ -6,7 +6,7 @@
     const clear = form.querySelector('[data-selection-clear]');
     const error = form.querySelector('[data-selection-error]');
     const options = [...form.querySelectorAll('option[data-url]')];
-    const key = value => value.trim().toLowerCase().replace(/[*х×]/g, 'x').replace(/,/g, '.').replace(/\s+/g, '');
+    const key = value => value.trim().toLowerCase().replace(/^20[.,]5\s+70-16$/, '20.5/70-16').replace(/[*х×]/g, 'x').replace(/,/g, '.').replace(/\s+/g, '');
     form.noValidate = true;
     const update = () => {
         clear.hidden = input.value.length === 0;

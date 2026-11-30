@@ -68,8 +68,8 @@ class FiltrsAttr extends AppModel{
 		}
     }
 
-	public function checkUnique(){
-        $attribute = \R::findOne('attribute_value', 'value = ? AND attr_group_id = ?', [$this->attributes['value'], $this->attributes['attr_group_id']]);
+	public function checkUnique(int $excludeId=0){
+        $attribute = \R::findOne('attribute_value', 'value = ? AND attr_group_id = ? AND id <> ?', [$this->attributes['value'], $this->attributes['attr_group_id'], $excludeId]);
         if($attribute){
             if($attribute->value == $this->attributes['value'] && $attribute->attr_group_id == $this->attributes['attr_group_id']){
                 $this->errors['unique'][] = 'Это название фильтра уже существует';

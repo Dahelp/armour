@@ -3,6 +3,9 @@ declare(strict_types=1);
 require dirname(__DIR__).'/vendor/autoload.php';
 require_once dirname(__DIR__).'/app/services/TireSizeDirectory.php';
 function directoryAssert(bool $condition,string $message): void { if (!$condition) throw new RuntimeException($message); }
+directoryAssert(\app\services\TireSizeNotation::filterValue('20.5 70-16')==='20.5/70-16','Known legacy space spelling must use the existing slash size.');
+directoryAssert(\app\services\TireSizeNotation::filterValue('15x4 1/2-8')==='15x4 1/2-8','Never convert genuine mixed fractions into slash sizes.');
+directoryAssert(\app\services\TireSizeDirectory::key('20.5 70-16')===\app\services\TireSizeDirectory::key('20.5/70-16'),'Legacy search spelling must find the remaining canonical size.');
 $sizes=\app\services\TireSizeDirectory::prepare([
  ['value'=>'23.5R25','sef'=>'tiposize-23.5r25','total'=>2,'stocked'=>0],
  ['value'=>'18*7-8','sef'=>'tiposize-18*7-8','total'=>3,'stocked'=>2],

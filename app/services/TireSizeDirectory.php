@@ -18,7 +18,7 @@ final class TireSizeDirectory
 
     public static function key(string $text): string
     {
-        return preg_replace('/\s+/u', '', strtr(mb_strtolower(trim($text), 'UTF-8'), ['*'=>'x','х'=>'x','×'=>'x',','=>'.']));
+        return preg_replace('/\s+/u', '', strtr(mb_strtolower(TireSizeNotation::filterValue($text), 'UTF-8'), ['*'=>'x','х'=>'x','×'=>'x',','=>'.']));
     }
 
     public static function prepare(array $rows): array
