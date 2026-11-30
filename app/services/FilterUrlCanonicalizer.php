@@ -27,8 +27,10 @@ final class FilterUrlCanonicalizer
                 foreach(['*','х','×'] as $separator) {
                     $variants[]=str_replace('x',$separator,$target);
                     $variants[]=$prefix.'-'.str_replace('x',$separator,TireSizeNotation::display($row['value']));
+                    $variants[]=$prefix.'/'.str_replace('x',$separator,TireSizeNotation::display($row['value']));
+                    $variants[]=$prefix.'/'.str_replace('x',$separator,$target);
                 }
-                foreach($redirects as $old=>$new)if($new===$target)$variants[]=$old;
+                foreach($redirects as $old=>$new)if($new===$target){$variants[]=$old;$variants[]=$prefix.'/'.$old;}
             }
             foreach($variants as $variant) {
                 $variant=self::key($variant);if($variant===null)continue;
