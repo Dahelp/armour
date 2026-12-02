@@ -26,8 +26,10 @@ $fd = fopen("cron/".$viewcrons["url_download"]."", 'w+') or die("не удало
 	$text.= "</categories>				
 				<offers>";
 
-	$offers = \R::getAll("SELECT product.*, product.id AS prod_id, plagins_cross_vendor.name as vendor, plagins_cross.cross_name, plagins_cross.cross_abbreviated_name, brand.name as brand_name, category.name as category_name FROM product JOIN category ON category.id = product.category_id JOIN plagins_cross ON plagins_cross.product_id = product.id JOIN plagins_cross_vendor ON plagins_cross_vendor.id = plagins_cross.vendor_id JOIN brand ON brand.id = product.brand_id AND product.hide ='show' AND product.article != '' AND product.img != '' AND product.price !='0' AND product.stock_status_id !='0'");
+	$offers = \R::getAll("SELECT DISTINCT product.*, feed_url.sef AS canonical_alias, product.id AS prod_id, plagins_cross_vendor.name as vendor, plagins_cross.cross_name, plagins_cross.cross_abbreviated_name, brand.name as brand_name, category.name as category_name FROM product JOIN url_alias feed_url ON feed_url.urlid=product.id AND feed_url.view='Product' AND feed_url.sef=product.alias JOIN category ON category.id = product.category_id JOIN plagins_cross ON plagins_cross.product_id = product.id JOIN plagins_cross_vendor ON plagins_cross_vendor.id = plagins_cross.vendor_id JOIN brand ON brand.id = product.brand_id AND product.hide ='show' AND product.article != '' AND product.img != '' AND product.price !='0' AND product.stock_status_id !='0'");
 	foreach($offers as $offer) {
+        $crossPath = \app\services\CrossUrl::canonicalPath((string)$offer["cross_abbreviated_name"]);
+        $offerUrl = rtrim(PATH, '/') . '/' . ($crossPath !== '' ? $crossPath : $offer["canonical_alias"]);
 		
 		if($offer["quantity"]==0){ $available = "false"; }
 		else { $available = "true"; }
@@ -47,7 +49,7 @@ $fd = fopen("cron/".$viewcrons["url_download"]."", 'w+') or die("не удало
 		$desc = "Интернет-магазин ТехШина предлагает купить аналог фильтра ".$vendor." ".$offer["cross_name"].". Наименование аналога: ".$brand." ".$offer["model"]." ".$offer["brand_name"].". Доставка по всей России транспортными компаниями. Условия отправки уточняйте у менеджера.";
 		  
 			$text.= "<offer id=\"".$offer["article"]."\" available=\"".$available."\">
-                      <url>".PATH."/cross/".$offer["cross_abbreviated_name"]."</url>
+                      <url>".htmlspecialchars($offerUrl, ENT_XML1 | ENT_QUOTES, 'UTF-8')."</url>
                       <price>".$offer["price"]."</price>					 
                       <currencyId>RUR</currencyId>
                       <categoryId>".$offer["category_id"]."</categoryId>

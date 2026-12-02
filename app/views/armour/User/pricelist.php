@@ -373,7 +373,7 @@ var docDefinition = {
 						{ text: '<?=$prod["article"]?>', fontSize: 8, style: 'tableHeader' },
 						{ text: '<?=$prod["vendor"]?>', fontSize: 8, style: 'tableHeader' },
 						{ text: '<?=$prod["model"]?>', fontSize: 8, style: 'tableHeader' },
-						{ text: '<?=$prod["name"]?>', link: '<?=PATH?>/product/<?=$prod["alias"]?>', fontSize: 8, style: 'tableHeader', decoration: 'underline' },
+						{ text: '<?=$prod["name"]?>', link: '<?=PATH?>/<?=$prod["alias"]?>', fontSize: 8, style: 'tableHeader', decoration: 'underline' },
 						{ text: '<?=$prod["quantity"]?>', fontSize: 8, style: 'tableHeader' },
 						{ text: '<?=$prod["opt_price"]?>', fontSize: 8, style: 'tableHeader' },
 						{ text: '<?=$prod["price"]?>', fontSize: 8, style: 'tableHeader' }	

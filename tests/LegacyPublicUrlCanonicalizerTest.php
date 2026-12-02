@@ -11,6 +11,9 @@ $cases = [
     ['tovar-137.html', 'shina-6-50-10-ist-std-bez-burta'],
     ['/TOVAR-137.HTML/', 'shina-6-50-10-ist-std-bez-burta'],
     ['current-product.html', 'current-product'],
+    ['product/current-product', 'current-product'],
+    ['product/current-product.html', 'current-product'],
+    ['product/unknown-product', null],
     ['TOVAR-173.HTML/', 'tovar-173'],
     ['current-product', null],
     ['tovar-999999999.html', null],
@@ -21,6 +24,12 @@ $cases = [
 foreach ($cases as [$path, $expected]) {
     if (Canonicalizer::resolve($path, $map, $lookup) !== $expected) throw new RuntimeException('Unexpected resolution: '.$path);
 }
+$typedLookup = static fn(string $alias, string $view): bool => $alias === 'catalog-front' && $view === 'Category';
+if (Canonicalizer::resolve('CATEGORY/catalog-front.html/', [], $typedLookup) !== 'catalog-front') throw new RuntimeException('Legacy category prefix was not redirected');
+if (Canonicalizer::resolve('product/catalog-front', [], $typedLookup) !== null) throw new RuntimeException('Category was treated as a product');
+$contentLookup = static fn(string $alias, string $view): string|bool => $alias === 'current-article' && $view === 'Public' ? 'articles/current-article' : false;
+if (Canonicalizer::resolve('current-article.html', [], $contentLookup) !== 'articles/current-article') throw new RuntimeException('Published content must use its canonical section');
+if (Canonicalizer::resolve('product/current-article', [], $contentLookup) !== null) throw new RuntimeException('Content was treated as a product');
 if (Canonicalizer::resolve('old.html', ['old.html'=>'https://evil.example/'], $lookup) !== null) throw new RuntimeException('External target accepted');
 if (Canonicalizer::resolve('old.html', ['old.html'=>'old.html'], $lookup) !== null) throw new RuntimeException('Redirect loop accepted');
 $routes = file_get_contents(dirname(__DIR__).'/config/routes.php');

@@ -41,7 +41,14 @@ and current sitemaps and then the internal page links found in current pages.
 Its old sitemap input is the historical snapshot at
 `tmp/armour-shina-sitemap.xml`. Reports stay in the ignored `tmp/reports` directory.
 
-Validation: all 59 PHP test scripts passed, including map safety, historical ID
+The HTML sitemap, all nine XML feed templates and the generated PDF price list
+now use registered canonical aliases instead of generating `/category/` and
+`/product/` links. Existing prefixed links redirect only when their corresponding
+visible category or product is registered. Published articles/news with historical
+`.html` paths resolve to their registered section; hidden content stays unavailable.
+
+Validation: all 60 PHP test scripts passed, including rendered sitemap/feed URLs,
+map safety, historical ID
 identity, case/slash variants, underscore routing, and preserving unknown 404s.
 Live `301 -> 200` verification remains dependent on hosting availability.
 

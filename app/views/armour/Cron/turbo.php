@@ -26,7 +26,7 @@ $fd = fopen("xml/turbo.xml", 'w+') or die("не удалось создать ф
 	$text.= "</categories>				
 				<offers>";
 
-	$offers = \R::getAll("SELECT product.*, product.id AS prod_id, brand.name as vendor FROM product JOIN brand ON brand.id = product.brand_id AND product.hide ='show' AND product.article != '' AND product.img != '' AND product.price !='0'");
+	$offers = \R::getAll("SELECT DISTINCT product.*, feed_url.sef AS canonical_alias, product.id AS prod_id, brand.name as vendor FROM product JOIN url_alias feed_url ON feed_url.urlid=product.id AND feed_url.view='Product' AND feed_url.sef=product.alias JOIN brand ON brand.id = product.brand_id AND product.hide ='show' AND product.article != '' AND product.img != '' AND product.price !='0'");
 	foreach($offers as $offer) {
 		
 		if($offer["quantity"]==0){ $available = "false"; }
@@ -36,7 +36,7 @@ $fd = fopen("xml/turbo.xml", 'w+') or die("не удалось создать ф
 		$desc = "Интернет-магазин ТехШина предлагает купить ".$offer["name"]." производителя ".$offer["vendor"].". Доставка по всей России транспортными компаниями. Условия отправки уточняйте у менеджера.";
 		  
 			$text.= "<offer id=\"".$offer["article"]."\" available=\"".$available."\">
-                      <url>".PATH."/product/".$offer["alias"]."</url>
+                      <url>".PATH."/".$offer["canonical_alias"]."</url>
                       <price>".$offer["price"]."</price>					 
                       <currencyId>RUR</currencyId>
                       <categoryId>".$offer["category_id"]."</categoryId>

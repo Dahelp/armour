@@ -26,11 +26,11 @@
 							<?php if($sm_category){ ?>
 								<ul>
 							<?php foreach($sm_category as $smc) { 
-									echo "<li><a href=\"".PATH."/category/".$smc['alias']."\">".$smc['name']."</a>
+									echo "<li><a href=\"".h(PATH."/".$smc['alias'])."\">".h($smc['name'])."</a>
 									<ul>";
-									$sm_category_parent = \R::getAll("SELECT alias, name, parent_id FROM `category` WHERE hide='show' AND parent_id = '".$smc["id"]."'");
+									$sm_category_parent = $categoryChildren[(int)$smc['id']] ?? [];
 									foreach($sm_category_parent as $par) {
-										echo "<li><a href=\"".PATH."/category/".$par['alias']."\" title=\"".$par['name']."\">".$par['name']."</a></li>";
+										echo "<li><a href=\"".h(PATH."/".$par['alias'])."\" title=\"".h($par['name'])."\">".h($par['name'])."</a></li>";
 									}
 									echo "</ul>
 									</li>";    

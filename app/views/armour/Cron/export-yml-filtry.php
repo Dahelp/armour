@@ -26,7 +26,7 @@ $fd = fopen("cron/".$viewcrons["url_download"]."", 'w+') or die("не удало
 	$text.= "</categories>				
 				<offers>";
 
-	$offers = \R::getAll("SELECT product.*, product.id AS prod_id, brand.name as vendor FROM product
+	$offers = \R::getAll("SELECT DISTINCT product.*, feed_url.sef AS canonical_alias, product.id AS prod_id, brand.name as vendor FROM product JOIN url_alias feed_url ON feed_url.urlid=product.id AND feed_url.view='Product' AND feed_url.sef=product.alias
 	JOIN brand ON brand.id = product.brand_id
 	JOIN category ON product.category_id = category.id
 	AND category.parent_id = '4' AND product.hide ='show' AND product.article != '' AND product.img != '' AND product.price !='0' AND product.stock_status_id !='0'");
@@ -38,7 +38,7 @@ $fd = fopen("cron/".$viewcrons["url_download"]."", 'w+') or die("не удало
         else { $img = ""; }
 		  
 			$text.= "<offer id=\"".$offer["article"]."\" available=\"".$available."\">
-                      <url>".PATH."/product/".$offer["alias"]."</url>
+                      <url>".PATH."/".$offer["canonical_alias"]."</url>
                       <price>".$offer["price"]."</price>
 					  <quantity>".$offer["quantity"]."</quantity>					  
                       <currencyId>RUR</currencyId>
