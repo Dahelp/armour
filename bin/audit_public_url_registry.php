@@ -27,8 +27,11 @@ $lookup=static function(string $alias,string $view='Public')use($products,$categ
 $counts=[];$missing=[];$broken=[];
 foreach(array_unique($paths) as $source){
     $path=\app\services\LegacyUrlRedirector::normalisePath($source);
+    if(isset($canonical[$path])&&!isset($reviewed[$path])&&!isset($legacy[$path])&&!isset($feedMaps[$path])&&ltrim($source,'/')===$path){
+        $counts['registered_page']=($counts['registered_page']??0)+1;continue;
+    }
     $target=\app\services\LegacyPublicUrlCanonicalizer::resolve($source,$reviewed,$lookup);
-    if($target===null)$target=\app\services\FilterUrlCanonicalizer::resolve($source,$filters,$sizes);
+    if($target===null&&preg_match('#^(tiposize|marka|protect|diameter|disk)(?:[-/.]|$)#',$path))$target=\app\services\FilterUrlCanonicalizer::resolve($source,$filters,$sizes);
     if($target===null)$target=$feedMaps[$path]??null;
     $cross=\app\services\CrossUrl::legacyAlias($source);
     if($target===null&&$cross!==''&&isset($crosses[$cross]))$target=\app\services\CrossUrl::canonicalPath($cross)?:$crosses[$cross];
