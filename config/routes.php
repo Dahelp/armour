@@ -26,6 +26,7 @@ $urli = $_SERVER['REQUEST_URI'];
 //$urli = urldecode($urli);
 $baseUrl = strtok($urli, '?');
 $urli = trim($baseUrl, '/');
+\app\services\LegacyPublicUrlCanonicalizer::redirectReviewedIfNeeded(ltrim((string)$baseUrl, '/'));
 $urls = new AppModel();
 FilterUrlCanonicalizer::redirectIfNeeded(ltrim((string)$baseUrl, '/'));
 \app\services\LegacyPublicUrlCanonicalizer::redirectIfNeeded(ltrim((string)$baseUrl, '/'));

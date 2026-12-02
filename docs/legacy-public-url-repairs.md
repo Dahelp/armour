@@ -16,7 +16,9 @@ visible disk cards in the live sitemap returned 404 despite existing aliases.
 Allowing underscores fixes these canonical pages without renaming the products.
 
 The new canonicalizer runs before the optional imported redirect map, preserves
-query strings, and handles case and slash variants. For other `.html` product
+query strings, and handles case and slash variants. Reviewed mappings run before
+database initialization, so redirect-only requests do not consume the hosting
+account's hourly MySQL connection allowance. For other `.html` product
 paths it redirects only when the exact extensionless alias belongs to a visible
 product and matches its registered URL. It never interprets a historical number
 as a current product ID. Filter URLs retain their dedicated canonicalizer.

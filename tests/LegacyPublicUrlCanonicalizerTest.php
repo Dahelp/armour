@@ -32,4 +32,7 @@ foreach ($registered as $source => $target) {
     if (Canonicalizer::resolve('/'.strtoupper($source).'/', $registered, $lookup) !== $target) throw new RuntimeException('Historical case/slash variant failed: '.$source);
 }
 if (($registered['tovar-137.html'] ?? '') !== 'shina-6-50-10-ist-std-bez-burta') throw new RuntimeException('Historical product was confused with a reused database ID');
+$noDatabase = static function(string $alias): bool { throw new RuntimeException('Reviewed redirect must not connect to MySQL'); };
+if (Canonicalizer::resolve('tovar-137.html', $registered, $noDatabase) !== $registered['tovar-137.html']) throw new RuntimeException('Reviewed redirect requires MySQL');
+if (strpos($routes, '::redirectReviewedIfNeeded(') > strpos($routes, 'new AppModel()')) throw new RuntimeException('Reviewed redirects must precede database initialization');
 echo "Legacy public URL canonicalization checks passed.\n";
