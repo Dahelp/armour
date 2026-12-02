@@ -6,6 +6,21 @@ namespace app\services;
 /** Render-time defaults only; authored content and registered URLs stay in the database. */
 final class StorefrontSeo
 {
+    /** Confirmed absent in the public registry and linked by legacy catalog prose. */
+    private const RETIRED_CONTENT_PATHS = ['chto-takoe-hns-markirovka-na-shine.html'];
+
+    private static function withoutRetiredLinks(string $html): string
+    {
+        return (string)preg_replace_callback('~<a\b[^>]*\bhref\s*=\s*(["\'])([^"\']*)\1[^>]*>(.*?)</a\s*>~is', static function(array $match): string {
+            $url = html_entity_decode($match[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $host = strtolower((string)parse_url($url, PHP_URL_HOST));
+            $path = strtolower(ltrim((string)parse_url($url, PHP_URL_PATH), '/'));
+            if (($host === '' || in_array($host, ['techtires.ru','www.techtires.ru','armour-shina.ru','www.armour-shina.ru'], true))
+                && in_array($path, self::RETIRED_CONTENT_PATHS, true)) return $match[3];
+            return $match[0];
+        }, $html);
+    }
+
     private static function field(mixed $row, string $key): string
     {
         if (is_array($row) || $row instanceof \ArrayAccess) return (string)($row[$key] ?? '');
@@ -71,7 +86,7 @@ final class StorefrontSeo
             'heading' => $heading,
             'title' => $heading . ' — ТехШина',
             'description' => mb_substr(self::text($description), 0, 180, 'UTF-8'),
-            'catalogHtml' => $catalogHtml,
+            'catalogHtml' => self::withoutRetiredLinks($catalogHtml),
         ];
     }
 

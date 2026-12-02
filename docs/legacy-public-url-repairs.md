@@ -50,7 +50,15 @@ visible category or product is registered. Published articles/news with historic
 Validation: all 60 PHP test scripts passed, including rendered sitemap/feed URLs,
 map safety, historical ID
 identity, case/slash variants, underscore routing, and preserving unknown 404s.
-Live `301 -> 200` verification remains dependent on hosting availability.
+All 86 redirect rules subsequently passed live `301 -> 200` and canonical checks.
+Four transient 500 responses during deployment passed targeted retries.
+
+A server-side comparison checked 17,681 supplied historical/internal paths using
+one database connection: 7,994 registered pages, 8,050 redirects to registered
+pages, and 1,637 paths without a registered public page. No broken redirect
+targets remained. This registry comparison is distinct from HTTP crawling.
+The only missing internal editorial link, to the absent HNS article, is unwrapped
+at rendering time while preserving its text, nested markup, and HTML lists.
 
 An authorized, read-only database probe identified the outage as MySQL error
 1226, `max_connections_per_hour`. The temporary authenticated probe was removed

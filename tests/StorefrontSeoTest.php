@@ -20,6 +20,10 @@ $data['find']['content'] = '<h2>Авторский текст</h2><ol><li>Пер
 seoFallbackAssert(Seo::prepare($data, ['controller' => 'Tiposize'])['catalogHtml'] === $data['find']['content'], 'Full source HTML and numbered lists must remain unchanged.');
 $data['inseo'] = ['content' => '<p>Общий текст группы</p>'];
 seoFallbackAssert(Seo::prepare($data, ['controller' => 'Tiposize'])['catalogHtml'] === $data['find']['content'], 'Group content is a fallback and must not append duplicate text to authored content.');
+$data['find']['content'] = '<p>Маркировка <a href="/chto-takoe-HNS-markirovka-na-shine.html"><strong>HNS</strong></a></p><ol><li>Первый пункт</li></ol><ul><li>Второй пункт</li></ul>';
+seoFallbackAssert(Seo::prepare($data, ['controller' => 'Tiposize'])['catalogHtml'] === '<p>Маркировка <strong>HNS</strong></p><ol><li>Первый пункт</li></ol><ul><li>Второй пункт</li></ul>', 'Removing a confirmed dead article link must preserve full text, nested markup, and both list types.');
+$data['find']['content'] = '<p><a href="/articles/current-article">Рабочая статья</a></p>';
+seoFallbackAssert(Seo::prepare($data, ['controller' => 'Tiposize'])['catalogHtml'] === $data['find']['content'], 'Existing editorial links must remain unchanged.');
 foreach (['category', 'product', 'find', 'type'] as $key) {
     $page = Seo::prepare([$key => ['name' => 'Тестовый раздел', 'description' => 'Описание раздела']], ['controller' => 'Articles']);
     seoFallbackAssert($page['title'] !== '' && $page['description'] === 'Описание раздела', 'Metadata fallback missing for entity ' . $key);
