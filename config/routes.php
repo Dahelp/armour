@@ -6,6 +6,7 @@ use app\services\LegacyCrossRedirector;
 use app\services\LegacyUrlRedirector;
 use app\services\FilterUrlCanonicalizer;
 require_once dirname(__DIR__).'/app/services/FilterUrlCanonicalizer.php';
+require_once dirname(__DIR__).'/app/services/LegacyPublicUrlCanonicalizer.php';
 
 // Keep this dependency list explicit: production deployment tracks this file
 // to remove obsolete route services reliably.
@@ -27,6 +28,7 @@ $baseUrl = strtok($urli, '?');
 $urli = trim($baseUrl, '/');
 $urls = new AppModel();
 FilterUrlCanonicalizer::redirectIfNeeded(ltrim((string)$baseUrl, '/'));
+\app\services\LegacyPublicUrlCanonicalizer::redirectIfNeeded(ltrim((string)$baseUrl, '/'));
 if (isset(FilterUrlCanonicalizer::CONTROLLERS[$urli])) {
     Router::add('^'.preg_quote($urli, '#').'/?$', ['controller'=>FilterUrlCanonicalizer::CONTROLLERS[$urli], 'action'=>'index']);
 }
@@ -38,7 +40,7 @@ LegacyUrlRedirector::redirectIfNeeded($urli);
 //debug($urli); exit();
 $urlalias = $urli !== '' ? $urls->urlalias($urli) : false;
 if($urlalias){ 
-	Router::add('^(?P<alias>[a-z0-9\-*.\/]+)/?$', [
+	Router::add('^(?P<alias>[a-z0-9_\-*.\/]+)/?$', [
 		'controller' => ''.$urlalias->view.'',
 		'action' => 'view',
 		'canonical_url' => PATH . '/' . ltrim((string)$urlalias->sef, '/'),

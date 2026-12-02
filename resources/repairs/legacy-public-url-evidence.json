@@ -1,0 +1,415 @@
+[
+  {
+    "source": "tovar-131.html",
+    "target": "shiny-18-7-8-ist",
+    "old": "Шины 18*7-8 IST",
+    "name": "Шины 18x7-8 IST",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-132.html",
+    "target": "shiny-18-7-8-nm-belaya-ist",
+    "old": "Шины 18*7-8 NM (белая) IST",
+    "name": "Шины 18x7-8 NM (белая) IST",
+    "basis": "exact_live_name"
+  },
+  {
+    "source": "tovar-136.html",
+    "target": "shiny-21-8-9-nm-belaya-ist",
+    "old": "Шины 21*8-9 NM (белая) IST",
+    "name": "Шины 21x8-9 NM (белая) IST",
+    "basis": "exact_live_name"
+  },
+  {
+    "source": "tovar-141.html",
+    "target": "shiny-23-9-10-ist-na-pogruzchik",
+    "old": "Шины 23*9-10 IST",
+    "name": "Шины 23x9-10 IST на погрузчик",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-153.html",
+    "target": "shiny-28-9-15-ist",
+    "old": "Шины 28*9-15 IST",
+    "name": "Шины 28x9-15 IST",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar_disk-205.html",
+    "target": "disk-8-25x16-5-et14-pcd8x203-2-hub152-4-ekka",
+    "old": "Диск 16.5х8.25 ET14 PCD8x203.2 HUB152.4 EKKA",
+    "name": "Диск 8.25x16.5 ET14 PCD8x203.2 HUB152.4 EKKA",
+    "basis": "exact_live_name"
+  },
+  {
+    "source": "tovar_disk-206.html",
+    "target": "disk-9-75x16-5-et0-pcd8x203-2-hub152-4-ekka",
+    "old": "Диск 16.5x9.75 ET0 PCD8x203.2 HUB152.4 EKKA",
+    "name": "Диск 9.75x16.5 ET0 PCD8x203.2 HUB152.4 EKKA",
+    "basis": "exact_live_name"
+  },
+  {
+    "source": "shiny-1000-20-16pr-c601-ttf-ekka.html",
+    "target": "shina-na-pogruzchik-10-00-20-16pr-c601-ttf-ekka",
+    "old": "Шины 10.00-20 16PR C601 TTF EKKA",
+    "name": "Шина на погрузчик 10.00-20 16PR C601 TTF EKKA ",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "disk-900-153-et0-pcd6x205-hub161.html",
+    "target": "disk-9-00x15-3-et0-pcd6x205-hub161",
+    "old": "Диск 9.00-15.3 ET0 PCD6x205 HUB161",
+    "name": "Диск 9.00x15.3 ET0 PCD6x205 HUB161",
+    "basis": "exact_live_name"
+  },
+  {
+    "source": "tovar-127.html",
+    "target": "5-00-8-ist-std-shiny-na-pogruzchik",
+    "old": "Шины 5.00-8 IST",
+    "name": "5.00-8 IST STD шины на погрузчик",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-137.html",
+    "target": "shina-6-50-10-ist-std-bez-burta",
+    "old": "Шины 6.50-10 IST",
+    "name": "Шина 6.50-10 IST STD без бурта",
+    "basis": "preserved_unique_seo_title",
+    "old_title": "Купить цельнолитые шины для погрузчика 6.50-10 IST STD – Выгодные цены, качество и надежность - Цена 16580 руб.",
+    "product_title": "Купить цельнолитые шины для погрузчика 6.50-10 IST STD – Выгодные цены, качество"
+  },
+  {
+    "source": "tovar-142.html",
+    "target": "shiny-23-9-10-ist-nm-belaya-clip",
+    "old": "Шины 23*9-10 NM (белая) IST",
+    "name": "Шины 23x9-10 IST NM (белая) CLIP",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-150.html",
+    "target": "shiny-27-10-12-s-burtom-nm-belaya-ist",
+    "old": "Шины 27*10-12 NM (белая) IST",
+    "name": "Шины 27x10-12 с буртом NM (белая) IST",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-155.html",
+    "target": "shiny-8-25-15-std-ist-celnolitaya",
+    "old": "Шины 8.25-15 IST",
+    "name": "Шины 8.25-15 STD IST цельнолитая",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-624.html",
+    "target": "20-5-70-16-14pr-ttf-ekka-shina-na-pogruzchik",
+    "old": "Шины 20.5/70-16 14PR E3/L3 TTF EKKA",
+    "name": "20.5/70-16 14PR TTF EKKA шина на погрузчик",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-662.html",
+    "target": "shiny-33-15-50-16-5-14pr-t601-tl-ekka",
+    "old": "Шины 33х15.50-16.5 14PR EK601 TL EKKA",
+    "name": "Шины 33x15.50-16.5 14PR T601 TL EKKA",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "shiny-15-4-1-2-8-standart-ekka-celnolitye-na-vilochnyj-pogruzchik.html",
+    "target": "shiny-15-4-1-2-8-15-4-5-8-ekka-celnolitye-na-pogruzchik",
+    "old": "шины 15*4 1/2-8 STANDART EKKA цельнолитые на вилочный погрузчик",
+    "name": "Шины 15x4 1/2-8 (15x4.5-8) EKKA цельнолитые на погрузчик",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "shiny-21-8-9-200-75-9-clip-ekka-s-burtom.html",
+    "target": "shiny-21-8-9-200-75-9-clip-ekka-contirun",
+    "old": "Шины 21*8-9 (200/75-9) CLIP EKKA с буртом",
+    "name": "Шины 21x8-9 (200/75-9) CLIP EKKA CONTIRUN",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "shiny-175-25-e3-l3-20pr-ttf-ht236-z601-hengruida-shinokomplekt.html",
+    "target": "shina-17-5-25-hengruida-20pr-ttf-z601-shinokomplekt",
+    "old": "Шины 17.5-25 E3/L3 20PR TTF HT236 (Z601) HENGRUIDA Шинокомплект",
+    "name": "Шина 17.5-25 HENGRUIDA 20PR TTF Z601 Шинокомплект",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar-129.html",
+    "target": "shiny-16-6-8-ist-clip",
+    "old": "Шины 16*6-8 IST",
+    "name": "Шины 16x6-8 IST CLIP",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "tovar_disk-410.html",
+    "target": "disk-w16lx26-pod-shinu-18-4-26",
+    "old": "Диск W16Lx26",
+    "name": "Диск W16Lx26 под шину 18.4-26",
+    "basis": "exact_unique_seo_title"
+  },
+  {
+    "source": "shina-27-85-15-8pr-tl-t601-ekka.html",
+    "target": "shina-27-8-5-15-8pr-tl-t601-ekka",
+    "old": "Шины 27*8.5-15 (27 8.50-15) 8PR TL EK601 EKKA",
+    "name": "Шина 27x8.5-15 8PR TL Т601 EKKA",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 27*8.5-15 EK601 EKKA 8PR TL для минипогрузчиков — купить по лучшей цене - Цена 7650 руб."
+  },
+  {
+    "source": "10-165-10PR-TL-T608-EKKA---HUITON.html",
+    "target": "shiny-10-16-5-huiton-10pr-tl-t-608",
+    "old": "Шины 10-16.5 10PR TL EK608 EKKA / HUITON",
+    "name": "Шины 10-16.5 HUITON 10PR TL T 608",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 10-16.5 10PR EK608 TL EKKA / HUITON купить - Цена 19110 руб."
+  },
+  {
+    "source": "12-165-12PR-TL-T608-EKKA-HUITON.html",
+    "target": "shiny-12-16-5-12pr-tl-huiton-608-609",
+    "old": "Шины 12-16.5 12PR TL EK608/EK609 EKKA / HUITON",
+    "name": "Шины 12-16.5 12PR TL HUITON 608/609",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 12-16.5 12PR EK608/EK609 TL EKKA / HUITON купить - Цена 22840 руб."
+  },
+  {
+    "source": "tovar-123.html",
+    "target": "celnolitye-shiny-4-00-8-ist-std",
+    "old": "Шины 4.00-8 IST",
+    "name": "Цельнолитые шины 4.00-8 IST STD",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить шины 4.00-8 IST цельнолитые STD без бурта | Надежные колеса для погрузчика - Цена 5270 руб."
+  },
+  {
+    "source": "tovar-133.html",
+    "target": "shina-6-00-9-std-ist-celnolitaya",
+    "old": "Шины 6.00-9 IST",
+    "name": "Шина 6.00-9 STD IST цельнолитая",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 6.00-9 IST купить на погрузчик - Цена 10910 руб."
+  },
+  {
+    "source": "tovar-135.html",
+    "target": "shiny-21-8-9-200-75-9-clip-ist",
+    "old": "Шины 21*8-9 CLIP IST",
+    "name": "Шины 21x8-9 (200/75-9) CLIP IST",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Цельнолитые шины 21*8-9(200/75-9) IST CLIP на вилочный погрузчик – Надежность. Доступные цены. Качество - Цена 13540 руб."
+  },
+  {
+    "source": "tovar-146.html",
+    "target": "shiny-na-pogruzchik-7-00-12-nm-belaya-ist-std",
+    "old": "Шины 7.00-12 NM (белая) IST",
+    "name": "Шины на погрузчик 7.00-12 NM (белая) IST STD",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 7.00-12 NM (белая) IST купить - Цена 22360 руб."
+  },
+  {
+    "source": "tovar-149.html",
+    "target": "shiny-27-10-12-ist-celnolitye",
+    "old": "Шины 27*10-12 IST",
+    "name": "Шины 27x10-12 IST цельнолитые",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 27*10-12 CLIP IST для вилочных погрузчиков. Цельнолитые колеса высокого качества - купить по выгодной цене - Цена 39180 руб."
+  },
+  {
+    "source": "tovar-161.html",
+    "target": "shina-355-65-15-ist-s-burtom-clip",
+    "old": "Шины 355/65-15 IST",
+    "name": "Шина 355/65-15 IST с буртом Clip",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить шины цельнолитые 355-65-15 Click IST: Надежное решение для вилочных погрузчиков - Цена 67130 руб."
+  },
+  {
+    "source": "tovar-169.html",
+    "target": "shiny-12-00-20-std-celnolitye-ist",
+    "old": "Шины 12.00-20 IST",
+    "name": "Шины 12.00-20 STD цельнолитые IST",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить шины 12.00-20 IST для вилочного погрузчика: качество и надежность - Цена 118720 руб."
+  },
+  {
+    "source": "shiny-celnolitye-10-165-ekka-30-10-16-30-10-20-wheels-standard.html",
+    "target": "shina-celnolitaya-10-16-5-30x10-20-ekka-wheels-standard",
+    "old": "Шины цельнолитые 10-16.5 EKKA 30*10-16 (30 10-20) WHEELS STANDARD",
+    "name": "Шина цельнолитая 10-16.5 (30x10-20) EKKA WHEELS STANDARD",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 30 10-20 (30 10-16) Цельнолитые EKKA купить - Цена 49380 руб."
+  },
+  {
+    "source": "shiny-155-25-12PR-superguider-l-3-e-3-qh811-tl.html",
+    "target": "shiny-15-5-25-12pr-superguider-l3-e3-qh811-tl",
+    "old": "Шины 15.5-25 12PR SUPERGUIDER L-3 E-3 QH811 TL",
+    "name": "Шины 15.5-25 12PR SUPERGUIDER L3/E3 QH811 TL",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 15.5-25 12PR L-3 E-3 QH811 TL SUPERGUIDER купить - Цена 45650 руб."
+  },
+  {
+    "source": "900-20-14pr--ttf-ht601-ekka---huiton.html",
+    "target": "9-00-20-14pr-ttf-ht601-ekka-shina-na-ekskavator",
+    "old": "9.00-20 14PR TTF HT601 EKKA / HUITON",
+    "name": "9.00-20 14PR TTF HT601 EKKA шина на экскаватор",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить шину 9.00-20 14PR TTF HT601 EKKA / HUITON для погрузчика – выгодные цены - Цена 28220 руб."
+  },
+  {
+    "source": "shina-23-85-12-8PR-TL-T601-EKKA.html",
+    "target": "23x8-5-12-8pr-tl-t601-ekka-shina-na-mini-pogruzchik",
+    "old": "Шины 23*8.5-12 8PR TL EK601 EKKA",
+    "name": "23x8.5-12 8PR TL T601 EKKA шина на мини погрузчик",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шина 23*8.5-12 (23 8.50-12) 8PR TL EK601 EKKA купить - Цена 6070 руб."
+  },
+  {
+    "source": "tovar-545.html",
+    "target": "shiny-15-5-25-12pr-l2-g2-qh808-tl-superguider",
+    "old": "Шины 15.5-25 12PR L-2 G-2 QH808 TL SUPERGUIDER",
+    "name": "Шины 15.5-25 12PR L2/G2 QH808 TL SUPERGUIDER",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 15.5-25 12PR L-2 G-2 QH808 TL SUPERGUIDER купить - Цена 31210 руб."
+  },
+  {
+    "source": "tovar-553.html",
+    "target": "shiny-23-5-25-20pr-superguider-klyushka",
+    "old": "Шины 23.5-25 20PR G-2/L-2 QH808 TL SUPERGUIDER",
+    "name": "Шины 23.5-25 20PR G2/L2 QH808 TL SUPERGUIDER",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 23.5-25 20PR G-2/L-2 QH808 TL SUPERGUIDER купить - Цена 74870 руб."
+  },
+  {
+    "source": "tovar-573.html",
+    "target": "shiny-17-5-25-20pr-g2-l2-qh808-tl-superguider",
+    "old": "Шины 17.5-25 20PR G-2/L-2 QH808 TL SUPERGUIDER",
+    "name": "Шины 17.5-25 20PR G2/L2 QH808 TL SUPERGUIDER",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить Шины 17.5-25 20PR G-2/L-2 QH808 TL SUPERGUIDER для фронтальных погрузчиков - Высокое качество и доступные цены - Цена 39970 руб."
+  },
+  {
+    "source": "tovar-575.html",
+    "target": "shiny-14-00-24-16pr-g2-l2-qh808-tl-superguider",
+    "old": "Шины 14.00-24 16PR L-2/G-2 QH808 TL SUPERGUIDER",
+    "name": "Шины 14.00-24 16PR G2/L2 QH808 TL SUPERGUIDER",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 14.00-24 16PR L-2/G-2 QH808 TL SUPERGUIDER купить - Цена 34430 руб."
+  },
+  {
+    "source": "tovar-629.html",
+    "target": "shina-16-9-28-12pr-ekka-ekr4-dlya-ekskavatora-pogruzchika",
+    "old": "Шины 16.9-28 12PR EKR4 TL EKKA",
+    "name": "Шина 16.9-28 12PR EKKA EKR4 для экскаватора-погрузчика",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 16.9-28 12PR EKR4 TL EKKA купить - Цена 39700 руб."
+  },
+  {
+    "source": "shiny-16-70-20-14pr--ttf-z601-ekka.html",
+    "target": "shiny-16-70-20-14pr-ht236-z601-ttf-ekka",
+    "old": "Шины 16/70-20 (405/70-20) 14PR HT236 / Z601 EKKA",
+    "name": "Шины 16/70-20 14PR HT236 / Z601 TTF EKKA",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шины 16/70-20 14PR 165A8 TTF Z601 (HT236) EKKA для фронтального погрузчика - Купить в интернет-магазине - Цена 34770 руб."
+  },
+  {
+    "source": "celnolitye-shiny-15-4-1-2-8-clip-ekka-na-vilochnyj-pogruzchik.html",
+    "target": "shina-15-4-1-2-8-125-75-8-clip-ekka",
+    "old": "Шины 15*4 1/2-8 CLIP EKKA цельнолитые на вилочный погрузчик",
+    "name": "Шина 15x4 1/2-8 (125/75-8) CLIP EKKA",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Цельнолитые шины 15*4 1/2-8 CLIP EKKA: купить для вилочного погрузчика - Цена 3970 руб."
+  },
+  {
+    "source": "celnolitye-belye-shiny-15-4-1-2-8-clip-nm-ekka-na-vilochnyj-pogruzchik.html",
+    "target": "shina-15-4-1-2-8-15-4-5-8-clip-nm-ekka",
+    "old": "Шины 15*4 1/2-8 CLIP NM EKKA цельнолитые белые на вилочный погрузчик",
+    "name": "Шина 15x4 1/2-8 (15x4.5-8) CLIP NM EKKA",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Цельнолитые белые шины 15*4 1/2-8 CLIP NM EKKA: Оптимальное решение для погрузчиков - Цена 4090 руб."
+  },
+  {
+    "source": "shiny-125-80-18-l-5-16pr-tl-ms907-ekka-340-80-18.html",
+    "target": "shiny-12-5-80-18-l5-16pr-tl-ms907-ekka",
+    "old": "Шины 12.5/80-18 L-5 16PR TL MS907 EKKA (340/80-18)",
+    "name": "Шины 12.5/80-18 L5 16PR TL MS907 EKKA",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить шины 12.5/80-18 L-5 16PR TL MS907 EKKA (340/80-18) - Высокая проходимость и долговечность - Цена 24880 руб."
+  },
+  {
+    "source": "ekka-33-12-20-315-55-20-koleso-v-sbore-na-lonking.html",
+    "target": "ekka-33-12-20-12-16-5-koleso-v-sbore-na-lonking",
+    "old": "EKKA 33*12-20 (315/55-20) колесо в сборе на LONKING",
+    "name": "EKKA 33x12-20 (12-16.5) колесо в сборе на LONKING",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Шина EKKA 33*12-20 (315/55-20) на LONKING с диском — Цельнолитая - Цена 61960 руб."
+  },
+  {
+    "source": "shiny-28-9-15-815-15-14pr-ttf-c604ht606-herade-nhs.html",
+    "target": "shina-28-9-15-nhs-14pr-ttf-c604-ht606-herade",
+    "old": "Шины 28*9-15 (8.15-15) 14PR TTF C604(HT606) HERADE NHS",
+    "name": "Шина 28x9-15 NHS 14PR TTF C604(HT606) HERADE",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Пневматические шины 28*9-15 (8.15-15) 14PR HERADE купить - Цена 11640 руб."
+  },
+  {
+    "source": "15-45-8-15-4-1-2-8-300-clip-nm-contirun-ekka.html",
+    "target": "shiny-15-4-1-2-8-3-00-clip-nm-contirun-ekka",
+    "old": "Шины (15 4.5-8) 15*4 1/2-8 /3.00 CLIP NM CONTIRUN EKKA",
+    "name": "Шины 15x4 1/2-8 /3.00 CLIP NM CONTIRUN EKKA",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "Купить 15*4 1/2-8 (125 75-8 ) CLIP NM CONTIRUN EKKA - Цена 4100 руб."
+  },
+  {
+    "source": "shiny-bez-burta-15-45-8-15-4-1-2-8-contirun-ekka-standart-celnolitye.html",
+    "target": "shiny-bez-burta-15-4-1-2-8-contirun-ekka-celnolitye",
+    "old": "Шины без бурта 15 4.5-8 (15*4 1/2-8) CONTIRUN EKKA STANDART цельнолитые",
+    "name": "Шины без бурта 15x4 1/2-8 CONTIRUN EKKA цельнолитые",
+    "basis": "reviewed_size_brand_model_variant",
+    "old_title": "15 4.5-8 (15*4 1/2-8) купить цельнолитые шины EKKA STANDART CONTIRUN - Цена 3400 руб."
+  },
+  {
+    "source": "tovar_disk-197.html",
+    "target": "tovar_disk-197",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-198.html",
+    "target": "tovar_disk-198",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-199.html",
+    "target": "tovar_disk-199",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-204.html",
+    "target": "tovar_disk-204",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-200.html",
+    "target": "tovar_disk-200",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-231.html",
+    "target": "tovar_disk-231",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-234.html",
+    "target": "tovar_disk-234",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar_disk-613.html",
+    "target": "tovar_disk-613",
+    "old": "",
+    "basis": "registered_visible_disk_alias_route_fix"
+  }
+]

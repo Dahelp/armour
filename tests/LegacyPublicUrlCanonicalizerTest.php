@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/app/services/LegacyPublicUrlCanonicalizer.php';
+
+use app\services\LegacyPublicUrlCanonicalizer as Canonicalizer;
+
+$map = ['tovar-137.html' => 'shina-6-50-10-ist-std-bez-burta'];
+$lookup = static fn(string $alias): bool => in_array($alias, ['current-product', 'tovar-173'], true);
+$cases = [
+    ['tovar-137.html', 'shina-6-50-10-ist-std-bez-burta'],
+    ['/TOVAR-137.HTML/', 'shina-6-50-10-ist-std-bez-burta'],
+    ['current-product.html', 'current-product'],
+    ['TOVAR-173.HTML/', 'tovar-173'],
+    ['current-product', null],
+    ['tovar-999999999.html', null],
+    ['hidden-product.html', null],
+    ['../tovar-137.html', null],
+    ['tovar-137.html%0d%0aLocation:evil', null],
+];
+foreach ($cases as [$path, $expected]) {
+    if (Canonicalizer::resolve($path, $map, $lookup) !== $expected) throw new RuntimeException('Unexpected resolution: '.$path);
+}
+if (Canonicalizer::resolve('old.html', ['old.html'=>'https://evil.example/'], $lookup) !== null) throw new RuntimeException('External target accepted');
+if (Canonicalizer::resolve('old.html', ['old.html'=>'old.html'], $lookup) !== null) throw new RuntimeException('Redirect loop accepted');
+$routes = file_get_contents(dirname(__DIR__).'/config/routes.php');
+preg_match("~Router::add\('([^']*alias[^']*)', \[~", $routes, $routeMatch);
+if (!isset($routeMatch[1]) || !preg_match('~'.$routeMatch[1].'~', 'tovar_disk-197')) throw new RuntimeException('Registered disk aliases containing underscores must route');
+$registered = json_decode(file_get_contents(dirname(__DIR__).'/resources/repairs/legacy-public-urls.json'), true, 512, JSON_THROW_ON_ERROR);
+foreach ($registered as $source => $target) {
+    if ($source === $target || isset($registered[$target])) throw new RuntimeException('Redirect loop or chain: '.$source);
+    if (Canonicalizer::resolve('/'.strtoupper($source).'/', $registered, $lookup) !== $target) throw new RuntimeException('Historical case/slash variant failed: '.$source);
+}
+if (($registered['tovar-137.html'] ?? '') !== 'shina-6-50-10-ist-std-bez-burta') throw new RuntimeException('Historical product was confused with a reused database ID');
+echo "Legacy public URL canonicalization checks passed.\n";
