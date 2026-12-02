@@ -411,5 +411,12 @@
     "target": "tovar_disk-613",
     "old": "",
     "basis": "registered_visible_disk_alias_route_fix"
+  },
+  {
+    "source": "tovar-548.html",
+    "target": "17-5-25-tl-20pr-l3-e3-qh811-superguider",
+    "old": "Шины 17.5-25 20PR L-3/E-3 QH811 TL SUPERGUIDER",
+    "name": "17.5-25 TL 20PR L3/E3 QH811 SUPERGUIDER",
+    "basis": "reviewed_size_brand_model_variant"
   }
 ]

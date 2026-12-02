@@ -31,7 +31,7 @@ if (is_file($reportFile)) foreach (file($reportFile, FILE_IGNORE_NEW_LINES) as $
 $pending = array_diff_key($queue,$done);
 $multi = curl_multi_init(); $active = []; $links = is_file($output.'/links.json') ? json_decode(file_get_contents($output.'/links.json'),true) : []; $count=0;
 $linksQueued = false;
-// Reuse a session and keep the request rate below two per second on shared hosting.
+// Reuse a session and stay below one request per second on shared hosting.
 $cookie = $output.'/cookies.txt';
 while ($pending || $active) {
     while (count($active)<1 && $pending) {
@@ -63,7 +63,7 @@ while ($pending || $active) {
             fwrite(STDERR, "Stopped on HTTP $status at $path; resume only after the storefront recovers.\n");
             exit(1);
         }
-        usleep(550000);
+        usleep(1500000);
         if(++$count%100===0) {file_put_contents($output.'/links.json',json_encode($links,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)); echo 'Checked '.$count.'; pending '.count($pending)."\n";}
     }
     if (!$pending && !$active && !$linksQueued) {
