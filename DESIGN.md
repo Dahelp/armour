@@ -75,3 +75,9 @@ Semantic product lists, descriptive links, labeled quantity controls, keyboard f
 ## Verification
 
 StorefrontSeoTest covers empty metadata, canonical preservation and authored lists. UnifiedProductGridTest checks direct list children, stock and zero-price states. Existing catalog/search/SEO regression checks remain required. Verify desktop and narrow viewport in a browser before delivery.
+# Equipment category pilot
+
+- The `catalog-front` category and its descendants use `partials/equipment-catalog.php`, `equipment-catalog.css` and progressive `equipment-catalog.js`. Other category layouts remain unchanged. `EquipmentCatalog::root` resolves the family by alias and ancestry, never by copied database IDs.
+- Pale machinery header reuses the homepage wheel-loader illustration. Construction navigation uses real category records; the selected category is navy with a green accent. The navy filter panel shares the homepage selector palette.
+- Filters retain the existing CSV URL contract and OR within a group / AND across groups. Native checkbox GET forms also work without JavaScript. Facets are scoped to visible products and enabled category groups. Stock uses actual quantity, consistently with product cards; filtered views are noindex/follow.
+- Keep `Product::listing` and shared product-card assets as the only card renderer. The full-width grid allows five cards at 1440 px. Preserve canonical size links and authored SEO content after the catalog. No product import or database content changes are part of this layout pilot.

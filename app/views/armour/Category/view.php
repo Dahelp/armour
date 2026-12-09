@@ -1,4 +1,10 @@
-<?php $inseo_prod = $inseoProd; ?>
+<?php
+if (!empty($equipmentCatalog)) {
+    require APP . '/views/armour/partials/equipment-catalog.php';
+    return;
+}
+$inseo_prod = $inseoProd;
+?>
 <?=$breadcrumbs;?>
 <!--prdt-starts-->
 <?php $curr = \ishop\App::$app->getProperty('currency'); ?>

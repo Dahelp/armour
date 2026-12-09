@@ -93,6 +93,10 @@ body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: 
 <link rel="stylesheet" href="public/adminlte/plugins/select2-bootstrap5-theme/select2-bootstrap-5-theme.min.css" />
 <link rel="stylesheet" href="/css/armour/product-card.css?v=<?=filemtime(WWW.'/css/armour/product-card.css')?>" />
 <link rel="stylesheet" href="/css/armour/store-footer.css?v=<?=filemtime(WWW.'/css/armour/store-footer.css')?>" />
+<?php if (!empty($equipmentCatalog)): ?>
+<link rel="stylesheet" href="/css/armour/equipment-catalog.css?v=<?=filemtime(WWW.'/css/armour/equipment-catalog.css')?>" />
+<script defer src="/js/equipment-catalog.js?v=<?=filemtime(WWW.'/js/equipment-catalog.js')?>"></script>
+<?php endif; ?>
 <?php if (($this->route['controller'] ?? '') === 'Main'): ?>
 <link rel="stylesheet" href="/css/armour/home-selection.css?v=<?=filemtime(WWW.'/css/armour/home-selection.css')?>" />
 <script defer src="/js/home-selection.js?v=<?=filemtime(WWW.'/js/home-selection.js')?>"></script>

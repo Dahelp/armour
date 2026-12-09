@@ -5,6 +5,7 @@ namespace app\controllers;
 use app\models\Breadcrumbs;
 use app\models\Category;
 use app\services\CatalogListingLoader;
+use app\services\EquipmentCatalog;
 use app\widgets\filter\Filter;
 use ishop\App;
 use ishop\libs\Pagination;
@@ -24,6 +25,22 @@ class CategoryController extends AppController {
         $cat_model = new Category();
         $categoryIds = $cat_model->getIdList((int)$category->id);
         $ids = implode(',', $categoryIds);
+        $equipmentRoot = EquipmentCatalog::root((int)$category->id, App::$app->getProperty('cats'));
+        $equipmentCatalog = $equipmentRoot !== null;
+        $selectedFilters = [];
+        $catalogFacets = [];
+        $stockOnly = false;
+        $filter = null;
+        $attr_id = null;
+        $cnt = 0;
+        if ($equipmentCatalog) {
+            $selectedFilters = EquipmentCatalog::selected($_GET['filter'] ?? []);
+            // Both native GET forms and enhanced forms use the existing CSV filter contract.
+            $_GET['filter'] = implode(',', $selectedFilters);
+            $catalogFacets = EquipmentCatalog::facets($categoryIds);
+            $stockOnly = ($_GET['stock'] ?? '') === '1';
+            if ($stockOnly) $this->meta['robots'] = 'noindex, follow';
+        }
         $page = max(1, isset($_GET['page']) ? (int)$_GET['page'] : 1);
         $perpage = max(1, (int)App::$app->getProperty('pagination'));
 
@@ -63,6 +80,19 @@ class CategoryController extends AppController {
 		];
 		$sql_sort = $sqlSortOptions[(string)($_GET['sort'] ?? '')]
 			?? 'ORDER BY FIELD(`stock_status_id`, 1,3,2,0), name ASC';
+        if ($equipmentCatalog) {
+            $allowedOptions = [];
+            foreach ($catalogFacets as $facet) $allowedOptions = array_merge($allowedOptions, array_keys($facet['options']));
+            // Stale or out-of-category filters must not silently broaden the selection.
+            if (array_diff($selectedFilters, $allowedOptions)) $sql_part .= ' AND 1 = 0';
+            if ($stockOnly) $sql_part .= ' AND quantity > 0';
+            $sql_sort = match ((string)($_GET['sort'] ?? '')) {
+                'price' => 'ORDER BY (price > 0) DESC, price ASC, id ASC',
+                'price-desc' => 'ORDER BY price DESC, id ASC',
+                'rate' => 'ORDER BY hit DESC, (quantity > 0) DESC, name ASC, id ASC',
+                default => 'ORDER BY (quantity > 0) DESC, name ASC, id ASC',
+            };
+        }
 
         $categorySlots = \R::genSlots($categoryIds);
         $condition = "hide = 'show' AND category_id IN ($categorySlots) $sql_part";
@@ -96,7 +126,7 @@ class CategoryController extends AppController {
 		if($this->route["alias"]){ $path_alias = "/".$this->route["alias"].""; }else{ $path_alias = ""; }		
 		$this->setMeta($title, $description, $keywords, '' . App::$app->getProperty('shop_name') . '', ''.PATH.'/images/' . App::$app->getProperty('og_logo') . '', ''.PATH.''.$path_controller.''.$path_alias.'');
 		/*SEO*/
-        $this->set(compact('filter', 'products', 'breadcrumbs', 'pagination', 'total', 'category', 'ids', 'inseo', 'inseoProd', 'alias', 'subcategories', 'productAttributes', 'brands'));
+        $this->set(compact('filter', 'products', 'breadcrumbs', 'pagination', 'total', 'category', 'ids', 'inseo', 'inseoProd', 'alias', 'subcategories', 'productAttributes', 'brands', 'equipmentCatalog', 'equipmentRoot', 'selectedFilters', 'catalogFacets', 'stockOnly'));
     }
 
 }
