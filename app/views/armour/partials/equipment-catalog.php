@@ -21,7 +21,7 @@ $inseo_prod = $inseoProd;
             <h1><?=h($category->name)?></h1>
             <p class="equipment-catalog__lead"><?=h($profile['lead'])?></p>
         </div>
-        <?php if ($profile['image']): ?><div class="equipment-catalog__visual"><img src="/images/home-selection/<?=h($profile['image'])?>" width="768" height="512" alt="" decoding="async"></div><?php endif; ?>
+        <?php if ($profile['image']): ?><div class="equipment-catalog__visual"><img src="/images/category-hero/<?=h($profile['image'])?>" width="768" height="512" alt="" decoding="async"></div><?php endif; ?>
     </header>
     <?php if ($types): ?>
     <nav class="equipment-catalog__types" aria-label="Разделы каталога">

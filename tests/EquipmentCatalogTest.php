@@ -77,5 +77,20 @@ ob_start(); require APP . '/views/armour/partials/equipment-catalog.php'; $parts
 equipmentAssert(str_contains($partsHtml,'wheel-rim.webp') && !str_contains($partsHtml,'wheel-loader.webp'), 'Parts landing must not use a front-loader image.');
 equipmentAssert(str_contains($partsHtml,'Подберите нужные товары') && !str_contains($partsHtml,'модель погрузчика'), 'Parts landing must have relevant copy.');
 equipmentAssert(!str_contains($partsHtml,'Можно выбрать несколько значений'), 'No misleading facet hint when a category has no facets.');
+foreach (['wheel-loader','forklift','skid-steer','backhoe-loader','wheeled-excavator','atv','wheel-rim','tire-tube','filters'] as $asset) {
+    $path=dirname(__DIR__).'/public/images/category-hero/'.$asset.'.webp';
+    equipmentAssert(is_file($path), 'Category cutout missing: '.$asset);
+    $image=imagecreatefromwebp($path);
+    equipmentAssert($image!==false, 'Invalid category cutout: '.$asset);
+    $width=imagesx($image); $height=imagesy($image);
+    foreach ([[0,0],[$width-1,0],[0,$height-1],[$width-1,$height-1]] as [$x,$y]) {
+        equipmentAssert(((imagecolorat($image,$x,$y)>>24)&127)===127, 'Category cutouts must have transparent corners: '.$asset);
+    }
+    $hasSubject=false;
+    for($y=0;$y<$height;$y+=16) for($x=0;$x<$width;$x+=16) if(((imagecolorat($image,$x,$y)>>24)&127)<32)$hasSubject=true;
+    equipmentAssert($hasSubject, 'Category cutout must contain a visible subject: '.$asset);
+    imagedestroy($image);
+}
+equipmentAssert(str_contains($partsHtml,'/images/category-hero/wheel-rim.webp'), 'Category headers must use their transparent assets, not homepage backdrops.');
 \R::close();
 echo "Equipment catalog scope, visible facets, native GET filters and chip URLs passed.\n";
