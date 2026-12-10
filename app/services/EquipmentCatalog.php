@@ -3,21 +3,86 @@ declare(strict_types=1);
 
 namespace app\services;
 
-/** Category landing data, piloted on the existing front-loader category tree. */
+/** Shared category landing data; category names, navigation and facets stay database-owned. */
 final class EquipmentCatalog
 {
     public static function root(int $id, array $categories): ?array
     {
+        if (!isset($categories[$id])) return null;
+        $current = ['id' => $id] + $categories[$id];
         $seen = [];
         while ($id > 0 && isset($categories[$id]) && !isset($seen[$id])) {
             $seen[$id] = true;
             $category = $categories[$id];
-            if (($category['alias'] ?? '') === 'catalog-front') {
+            if (isset(self::profiles()[$category['alias'] ?? ''])) {
                 return ['id' => $id] + $category;
             }
             $id = (int)($category['parent_id'] ?? 0);
         }
-        return null;
+        return $current;
+    }
+
+    private static function profiles(): array
+    {
+        return [
+            'catalog-front' => ['wheel-loader.webp', true],
+            'catalog-vil' => ['forklift.webp', true],
+            'catalog-mini' => ['skid-steer.webp', true],
+            'shiny-dlya-ekskavatora-pogruzchika' => ['backhoe-loader.webp', true],
+            'shiny-dlya-ekskavatorov' => ['wheeled-excavator.webp', true],
+            'catalog-kvadrotciklov' => ['atv.webp', true],
+            'industrialnye-shiny' => [null, true],
+            'catalog-greyder' => [null, true],
+            'catalog-katok' => [null, true],
+            'catalog-kran' => [null, true],
+            'catalog-shahta' => [null, true],
+            'shiny-dlya-karernyh-samosvalov' => [null, true],
+            'catalog-disk' => ['wheel-rim.webp', false],
+            'kamery-dlya-spectehniki' => ['tire-tube.webp', false],
+            'obodnye-lenty-flipper' => [null, false],
+            'filtra' => ['filters.webp', false],
+        ];
+    }
+
+    public static function profile(array $root): array
+    {
+        [$image, $tires] = self::profiles()[$root['alias'] ?? ''] ?? [null, false];
+        return [
+            'image' => $image,
+            'heading' => $tires ? 'Подберите нужные шины' : 'Подберите нужные товары',
+            'lead' => $tires
+                ? 'Подберите шины по размеру и характеристикам. Сравните цены и наличие.'
+                : 'Сравните характеристики, цены и наличие. Выберите товары для вашей техники.',
+            'helpHeading' => $tires ? 'Не уверены, какие шины подойдут?' : 'Нужна помощь с подбором?',
+            'helpText' => $tires
+                ? 'Сообщите маркировку на боковине, модель техники и условия работы.'
+                : 'Сообщите модель техники, артикул или характеристики нужной детали.',
+        ];
+    }
+
+    /** Show current children or siblings within a branch, never an unrelated equipment family. */
+    public static function navigation(int $id, array $categories): array
+    {
+        $children = static function(int $parent) use ($categories): array {
+            $result = [];
+            foreach ($categories as $childId => $child) {
+                if ((int)$child['parent_id'] === $parent && ($child['hide'] ?? 'show') === 'show') {
+                    $result[] = ['id' => (int)$childId] + $child;
+                }
+            }
+            return $result;
+        };
+        $root = isset($categories[$id]) ? ['id' => $id] + $categories[$id] : null;
+        $items = $children($id);
+        if (!$items && $root) {
+            $parentId = (int)$root['parent_id'];
+            $parent = $categories[$parentId] ?? null;
+            if ($parent && (int)$parent['parent_id'] > 0 && ($parent['alias'] ?? '') !== 'industrialnye-shiny') {
+                $root = ['id' => $parentId] + $parent;
+                $items = $children($parentId);
+            }
+        }
+        return ['root' => $root, 'items' => $items];
     }
 
     /** Accept the canonical CSV query and native checkbox form without JavaScript. */

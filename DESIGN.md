@@ -75,9 +75,9 @@ Semantic product lists, descriptive links, labeled quantity controls, keyboard f
 ## Verification
 
 StorefrontSeoTest covers empty metadata, canonical preservation and authored lists. UnifiedProductGridTest checks direct list children, stock and zero-price states. Existing catalog/search/SEO regression checks remain required. Verify desktop and narrow viewport in a browser before delivery.
-# Equipment category pilot
+# Shared category layout
 
-- The `catalog-front` category and its descendants use `partials/equipment-catalog.php`, `equipment-catalog.css` and progressive `equipment-catalog.js`. Other category layouts remain unchanged. `EquipmentCatalog::root` resolves the family by alias and ancestry, never by copied database IDs.
-- Pale machinery header reuses the homepage wheel-loader illustration. Construction navigation uses real category records; the selected category is navy with a green accent. The navy filter panel shares the homepage selector palette.
+- All category pages use `partials/equipment-catalog.php`, `equipment-catalog.css` and progressive `equipment-catalog.js`. `EquipmentCatalog::root` resolves tire/parts profiles by alias and ancestry; unconfigured categories use neutral product wording without a misleading illustration.
+- The header has a pale text area and a separate, untinted image area using the appropriate homepage illustration. Never apply multiply or other color blending to this image. Category navigation uses real visible child/sibling records; the selected category is navy with a green accent. The navy filter panel shares the homepage selector palette.
 - Filters retain the existing CSV URL contract and OR within a group / AND across groups. Native checkbox GET forms also work without JavaScript. Facets are scoped to visible products and enabled category groups. Stock uses actual quantity, consistently with product cards; filtered views are noindex/follow.
-- Keep `Product::listing` and shared product-card assets as the only card renderer. The full-width grid allows five cards at 1440 px. Preserve canonical size links and authored SEO content after the catalog. No product import or database content changes are part of this layout pilot.
+- Keep `Product::listing` and shared product-card assets as the only card renderer. The full-width grid allows five cards at 1440 px. Do not duplicate size selection in a lower directory or add a redundant header jump. Preserve full authored SEO content after the catalog and existing canonical size URLs elsewhere. No product import or database content changes are part of this layout update.

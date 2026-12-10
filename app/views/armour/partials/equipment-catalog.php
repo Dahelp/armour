@@ -3,43 +3,44 @@ use app\services\EquipmentCatalog;
 $curr = \ishop\App::$app->getProperty('currency');
 $sort = (string)($_GET['sort'] ?? '');
 $resetUrl = EquipmentCatalog::url($alias);
-$types = [];
-foreach (\ishop\App::$app->getProperty('cats') as $typeId => $type) {
-    if ((int)$type['parent_id'] === (int)$equipmentRoot['id'] && ($type['hide'] ?? 'show') === 'show') {
-        $type['id'] = (int)$typeId;
-        $types[] = $type;
-    }
-}
+$profile = EquipmentCatalog::profile($equipmentRoot);
+$navigation = EquipmentCatalog::navigation((int)$category->id, \ishop\App::$app->getProperty('cats'));
+$types = $navigation['items'];
+$navigationRoot = $navigation['root'];
+$categories = \ishop\App::$app->getProperty('cats');
+$emptyBackAlias = $categories[(int)$category->parent_id]['alias'] ?? 'industrialnye-shiny';
+$emptyBackUrl = $emptyBackAlias === $alias ? '/' : EquipmentCatalog::url($emptyBackAlias);
 $inseo_prod = $inseoProd;
 ?>
 <?=$breadcrumbs?>
 <div id="content" class="site-content equipment-catalog" tabindex="-1" data-equipment-catalog>
 <div class="col-full"><main id="main" class="site-main">
-    <header class="equipment-catalog__hero">
-        <div>
-            <p class="equipment-catalog__eyebrow">ПОДБОР ПО ТЕХНИКЕ</p>
+    <header class="equipment-catalog__hero<?=$profile['image'] ? '' : ' equipment-catalog__hero--text'?>">
+        <div class="equipment-catalog__intro">
+            <p class="equipment-catalog__eyebrow">КАТАЛОГ ТОВАРОВ</p>
             <h1><?=h($category->name)?></h1>
-            <p class="equipment-catalog__lead">Подберите шины по размеру, конструкции и протектору. Сравните характеристики, цены и наличие.</p>
-            <a class="equipment-catalog__hero-link" href="#catalog-selection">Перейти к подбору</a>
+            <p class="equipment-catalog__lead"><?=h($profile['lead'])?></p>
         </div>
-        <img src="/images/home-selection/wheel-loader.webp" width="480" height="320" alt="" decoding="async">
+        <?php if ($profile['image']): ?><div class="equipment-catalog__visual"><img src="/images/home-selection/<?=h($profile['image'])?>" width="768" height="512" alt="" decoding="async"></div><?php endif; ?>
     </header>
-    <nav class="equipment-catalog__types" aria-label="Конструкция шин для фронтальных погрузчиков">
-        <a href="/<?=h($equipmentRoot['alias'])?>"<?=((int)$category->id === (int)$equipmentRoot['id']) ? ' aria-current="page"' : ''?>>
-            <strong>Все шины</strong><span>Для фронтальных погрузчиков</span>
+    <?php if ($types): ?>
+    <nav class="equipment-catalog__types" aria-label="Разделы каталога">
+        <a href="/<?=h($navigationRoot['alias'])?>"<?=((int)$category->id === (int)$navigationRoot['id']) ? ' aria-current="page"' : ''?>>
+            <strong>Все товары раздела</strong><span><?=h($navigationRoot['name'])?></span>
         </a>
         <?php foreach ($types as $type):
-            $shortName = trim((string)preg_replace('/\s+шины\s+для\s+фронтальных\s+погрузчиков/iu', '', $type['name']));
-            $caption = str_contains(mb_strtolower($shortName), 'цельнолит') ? 'Без воздушной камеры' : 'Пневматические шины';
+            $shortName = $type['name'];
+            if (($navigationRoot['alias'] ?? '') === 'catalog-front') $shortName = trim((string)preg_replace('/\s+шины\s+для\s+фронтальных\s+погрузчиков/iu', '', $shortName));
         ?>
         <a href="/<?=h($type['alias'])?>"<?=((int)$category->id === $type['id']) ? ' aria-current="page"' : ''?>>
-            <strong><?=h($shortName)?></strong><span><?=h($caption)?></span>
+            <strong><?=h($shortName)?></strong>
         </a>
         <?php endforeach; ?>
     </nav>
+    <?php endif; ?>
     <section class="equipment-catalog__selection" id="catalog-selection" aria-labelledby="catalog-selection-title">
         <div class="equipment-catalog__section-heading">
-            <div><h2 id="catalog-selection-title">Подберите нужные шины</h2><p>Можно выбрать несколько значений в каждом параметре.</p></div>
+            <div><h2 id="catalog-selection-title"><?=h($profile['heading'])?></h2><?php if ($catalogFacets): ?><p>Можно выбрать несколько значений в каждом параметре.</p><?php endif; ?></div>
             <button type="button" class="equipment-catalog__mobile-toggle" aria-expanded="true" aria-controls="catalog-filter-form" hidden>Фильтры</button>
         </div>
         <form action="/<?=h($alias)?>#catalog-results" method="get" id="catalog-filter-form" class="equipment-catalog__form">
@@ -86,16 +87,15 @@ $inseo_prod = $inseoProd;
             <?php if ($pagination->countPages > 1): ?><nav class="equipment-catalog__pagination" aria-label="Страницы каталога"><?=$pagination?></nav><?php endif; ?>
         <?php else: ?>
             <div class="equipment-catalog__empty">
-                <h3><?=$selectedFilters || $stockOnly ? 'По выбранным параметрам шин не найдено' : 'В этом разделе пока нет товаров'?></h3>
-                <p>Попробуйте изменить параметры или сообщите нам размер шины и модель погрузчика — поможем с подбором.</p>
-                <a class="equipment-catalog__submit" href="<?=h($selectedFilters || $stockOnly ? $resetUrl : EquipmentCatalog::url($equipmentRoot['alias']))?>"><?=$selectedFilters || $stockOnly ? 'Сбросить фильтры' : 'Все шины для фронтальных погрузчиков'?></a>
+                <h3><?=$selectedFilters || $stockOnly ? 'По выбранным параметрам товары не найдены' : 'В этом разделе пока нет товаров'?></h3>
+                <p>Попробуйте изменить параметры или свяжитесь с нами — поможем подобрать нужный товар.</p>
+                <a class="equipment-catalog__submit" href="<?=h($selectedFilters || $stockOnly ? $resetUrl : $emptyBackUrl)?>"><?=$selectedFilters || $stockOnly ? 'Сбросить фильтры' : 'Вернуться в раздел'?></a>
             </div>
         <?php endif; ?>
     </section>
     <aside class="equipment-catalog__help" aria-label="Помощь с подбором">
-        <div><h2>Не уверены, какие шины подойдут?</h2><p>Сообщите маркировку на боковине, модель погрузчика и условия работы.</p></div>
+        <div><h2><?=h($profile['helpHeading'])?></h2><p><?=h($profile['helpText'])?></p></div>
         <a href="tel:+79250707707">+7 (925) 070-77-07</a>
     </aside>
-    <?php $sizeCategoryIds = array_map('intval', explode(',', $ids)); require APP . '/views/armour/size-links.php'; ?>
     <?php require APP . '/views/armour/partials/catalog-seo.php'; ?>
 </main></div></div>

@@ -25,8 +25,9 @@ class CategoryController extends AppController {
         $cat_model = new Category();
         $categoryIds = $cat_model->getIdList((int)$category->id);
         $ids = implode(',', $categoryIds);
-        $equipmentRoot = EquipmentCatalog::root((int)$category->id, App::$app->getProperty('cats'));
-        $equipmentCatalog = $equipmentRoot !== null;
+        $equipmentRoot = EquipmentCatalog::root((int)$category->id, App::$app->getProperty('cats'))
+            ?? ['id' => (int)$category->id, 'alias' => $alias, 'name' => $category->name];
+        $equipmentCatalog = true;
         $selectedFilters = [];
         $catalogFacets = [];
         $stockOnly = false;

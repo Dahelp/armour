@@ -15,7 +15,10 @@ $cats = [
     99 => ['alias' => 'cycle', 'parent_id' => 99],
 ];
 equipmentAssert(EquipmentCatalog::root(71, $cats)['id'] === 70, 'The pilot must include descendants without hard-coded database IDs.');
-equipmentAssert(EquipmentCatalog::root(72, $cats) === null && EquipmentCatalog::root(99, $cats) === null, 'Other categories and malformed trees must remain outside the pilot.');
+equipmentAssert(EquipmentCatalog::root(72, $cats)['id'] === 72 && EquipmentCatalog::root(99, $cats)['id'] === 99, 'All registered categories must use the shared landing, with cycle-safe ancestry.');
+equipmentAssert(EquipmentCatalog::root(404, $cats) === null, 'Unknown category IDs must remain unknown.');
+equipmentAssert(EquipmentCatalog::profile(['alias'=>'catalog-disk'])['image'] === 'wheel-rim.webp', 'Parts categories need relevant imagery.');
+equipmentAssert(!str_contains(EquipmentCatalog::profile(['alias'=>'filtra'])['heading'], 'шины'), 'Parts selection must not be mislabeled as tires.');
 equipmentAssert(EquipmentCatalog::selected('12,13,12,invalid,-1,0') === [12,13], 'CSV values must be unique positive IDs.');
 equipmentAssert(EquipmentCatalog::selected('12%2C13') === [12,13], 'Previously supported encoded commas must keep working.');
 equipmentAssert(EquipmentCatalog::selected(['12','13',['14']]) === [12,13], 'Native checkbox forms must work without JavaScript and reject nested arrays.');
@@ -58,8 +61,21 @@ ob_start(); require APP . '/views/armour/partials/equipment-catalog.php'; $html 
 $dom = new DOMDocument(); @$dom->loadHTML('<?xml encoding="utf-8" ?>' . $html); $xp = new DOMXPath($dom);
 equipmentAssert($xp->query('//h1')->length === 1, 'The landing must have exactly one primary heading.');
 equipmentAssert($xp->query('//form[@method="get"]//input[@name="filter[]" and @value="12" and @checked]')->length === 1, 'Native form must retain selected values on render.');
-equipmentAssert(str_contains($html, 'По выбранным параметрам шин не найдено') && str_contains($html, 'Сбросить фильтры'), 'Empty selections need an explanation and recovery.');
+equipmentAssert(str_contains($html, 'По выбранным параметрам товары не найдены') && str_contains($html, 'Сбросить фильтры'), 'Empty selections need an explanation and recovery.');
 equipmentAssert(str_contains($html, $pageSeo['catalogHtml']), 'Authored SEO content and list markup must survive the new layout.');
-equipmentAssert($xp->query('//nav[@aria-label="Конструкция шин для фронтальных погрузчиков"]/a[@aria-current="page" and @href="/catalog-front"]')->length === 1, 'Construction navigation must expose the current category.');
+equipmentAssert($xp->query('//nav[@aria-label="Разделы каталога"]/a[@aria-current="page" and @href="/catalog-front"]')->length === 1, 'Category navigation must expose the current category.');
+equipmentAssert(!str_contains($html, 'Перейти к подбору') && !str_contains($html, 'size-navigation'), 'Duplicate selection jump and size directory must be removed.');
+$cats[80] = ['alias'=>'catalog-disk','name'=>'Диски для погрузчиков','parent_id'=>0];
+$cats[81] = ['alias'=>'split-rims','name'=>'Сборные диски','parent_id'=>80];
+$cats[82] = ['alias'=>'welded-rims','name'=>'Сварные диски','parent_id'=>80,'hide'=>'lock'];
+equipmentAssert(count(EquipmentCatalog::navigation(80, $cats)['items']) === 1, 'Navigation must include real visible subcategories only.');
+equipmentAssert(EquipmentCatalog::root(81, $cats)['alias'] === 'catalog-disk', 'Parts descendants must inherit the correct profile.');
+\ishop\App::$app->setProperty('cats', $cats);
+$category = (object)(['id'=>80] + $cats[80]); $alias='catalog-disk';
+$equipmentRoot=EquipmentCatalog::root(80,$cats); $selectedFilters=[]; $catalogFacets=[]; $stockOnly=false;
+ob_start(); require APP . '/views/armour/partials/equipment-catalog.php'; $partsHtml=ob_get_clean();
+equipmentAssert(str_contains($partsHtml,'wheel-rim.webp') && !str_contains($partsHtml,'wheel-loader.webp'), 'Parts landing must not use a front-loader image.');
+equipmentAssert(str_contains($partsHtml,'Подберите нужные товары') && !str_contains($partsHtml,'модель погрузчика'), 'Parts landing must have relevant copy.');
+equipmentAssert(!str_contains($partsHtml,'Можно выбрать несколько значений'), 'No misleading facet hint when a category has no facets.');
 \R::close();
 echo "Equipment catalog scope, visible facets, native GET filters and chip URLs passed.\n";
