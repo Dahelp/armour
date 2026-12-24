@@ -38,6 +38,10 @@ final class FilterUrlCanonicalizer
                 else $targets[$variant]=$target;
             }
         }
+        // Explicit historical aliases take priority over repeated-prefix variants.
+        if (!array_key_exists($key, $targets)) {
+            $key = preg_replace('/^(?:tiposize-){2,}/', 'tiposize-', $key);
+        }
         $target=$targets[$key]??null;
         return is_string($target)&&ltrim($path,'/')!==$target?$target:null;
     }

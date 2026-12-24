@@ -19,6 +19,10 @@ foreach(['tiposize-18*7-8','tiposize-18%2A7-8','TIPOSIZE-18Х7-8.HTML/','tiposiz
 sizeUrlAssert(Canonical::resolve('tiposize-15-4-1-2-8.html',$rows,$map)==='tiposize-15x4-1-2-8','Historical hyphen aliases need an explicit redirect.');
 sizeUrlAssert(Canonical::resolve('tiposize-unknown-9',$rows,$map)===null,'Unknown URLs must remain unknown.');
 sizeUrlAssert(Canonical::resolve('tiposize-18x7-8',$rows,$map)===null,'Canonical URLs must not redirect to themselves.');
+sizeUrlAssert(SizeUrl::forSave('TIPOSIZE-tiposize-12-16-5','')==='tiposize-12-16-5','The generated slug must have one prefix.');
+sizeUrlAssert(Canonical::resolve('tiposize-tiposize-tiposize-18x7-8.html',$rows)==='tiposize-18x7-8','Repeated prefixes must resolve directly.');
+sizeUrlAssert(Canonical::resolve('tiposize-tiposize-unknown',$rows)===null,'Never redirect an unknown size.');
+sizeUrlAssert(Canonical::resolve('tiposize-tiposize-12-16-5',[],['tiposize-tiposize-12-16-5'=>'tiposize-12-16-5'])===null,'Hidden targets must not redirect.');
 $permanent=json_decode(file_get_contents(dirname(__DIR__).'/resources/repairs/tire-size-redirects.json'),true,512,JSON_THROW_ON_ERROR);
 foreach($permanent as $old=>$new){
     sizeUrlAssert($old!==$new&&!isset($permanent[$new])&&!preg_match('/[*хХ]/u',$new),'Permanent redirects must be clean and have no chains.');
