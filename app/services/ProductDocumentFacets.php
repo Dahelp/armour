@@ -49,7 +49,8 @@ final class ProductDocumentFacets
             if($matches){$av=$matches[0];if($av['hide']!=='show')throw new \RuntimeException('Required filter is hidden: '.$value);}
             else {
                 if($prefix==='tire_type')throw new \RuntimeException('Missing tire type dictionary value.');
-                $slug=self::normalise($value);$alias=$prefix.'-'.$slug;
+                $slug=self::normalise($value);
+                $alias=FilterUrlCanonicalizer::withPrefix($prefix,$slug);
                 if(!preg_match('#^[a-z0-9][a-z0-9*.\/-]*$#D',$alias))throw new \RuntimeException('Invalid new facet alias.');
                 $s=$this->db->prepare('SELECT COUNT(*) FROM attribute_value WHERE alias=?');$s->execute([$alias]);if($s->fetchColumn())throw new \RuntimeException('Filter alias is already occupied.');
                 $id=$this->insertValue(['attr_group_id'=>$groupId,'value'=>$value,'alias'=>$alias,'hide'=>'show','title'=>$value,'description'=>'','keywords'=>'','content'=>'','img'=>'']);$this->createdValues[]=$id;$av=['id'=>$id,'value'=>$value,'alias'=>$alias];

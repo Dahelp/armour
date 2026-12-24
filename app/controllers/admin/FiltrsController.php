@@ -2,6 +2,7 @@
 
 namespace app\controllers\admin;
 
+use app\services\FilterUrlCanonicalizer;
 use app\services\ImageFileStorage;
 use app\services\AdminAuditLogger;
 use app\services\RelationWriter;
@@ -14,12 +15,27 @@ use ishop\App;
 
 class FiltrsController extends AppController{
 
-    private function normalizeSizeValue(array $data): array
+    private function normalizeFilterValue(array $data, int $id = 0): array
     {
         $group = \R::getCell('SELECT url_params FROM attribute_group WHERE id = ?', [(int)($data['attr_group_id'] ?? 0)]);
         if (strtolower((string)$group) === 'tiposize' && is_string($data['value'] ?? null)) {
             $data['value'] = \app\services\TireSizeNotation::filterValue($data['value']);
             $data['alias'] = \app\services\TireSizeUrl::forSave($data['value'],is_string($data['alias']??null)?$data['alias']:'');
+        }
+        if ($group !== null && $group !== false && $group !== '' && is_string($data['value'] ?? null)) {
+            $requested = is_string($data['alias'] ?? null) ? trim($data['alias']) : '';
+            $slug = $requested !== '' ? $requested : $data['value'];
+            if (strtolower($group) !== 'tiposize' && !str_starts_with(strtolower($slug), strtolower($group).'-')) {
+                $slug = AppModel::str2url($slug);
+            }
+            $data['alias'] = FilterUrlCanonicalizer::withPrefix($group, strtolower($slug));
+            $occupied = \R::getCell(
+                'SELECT id FROM url_alias WHERE sef = ? AND NOT (LOWER(view) = LOWER(?) AND urlid = ?) LIMIT 1',
+                [$data['alias'], $group, $id]
+            );
+            if ($occupied || \R::getCell('SELECT id FROM attribute_value WHERE alias = ? AND id <> ? LIMIT 1', [$data['alias'], $id])) {
+                throw new \RuntimeException('Filter URL already in use.', 409);
+            }
         }
         return $data;
     }
@@ -84,7 +100,7 @@ class FiltrsController extends AppController{
         if(!empty($_POST)){			
             $id = $this->getRequestID(false);
             $attr = new FiltrsAttr();
-            $data = $this->normalizeSizeValue($_POST);
+            $data = $this->normalizeFilterValue($_POST, (int)$id);
             $attr->load($data);
 			$attr->getImg();
             if(!$attr->validate($data) || !$attr->checkUnique($id)){
@@ -92,25 +108,15 @@ class FiltrsController extends AppController{
                 redirect();
             }
 			if($attr->update('attribute_value', $id)){               
-                $alias = AppModel::createAlias('attribute_value', 'alias', $data['value'], $id);
                 $attr = \R::load('attribute_value', $id);
 				
 				$last = \R::load('attribute_group', $attr->attr_group_id);
 				$last_controller = App::upFirstLetter($last->url_params);
 				
-				if(strtolower((string)$last->url_params)==='tiposize'){
-                    $attr->alias=\app\services\TireSizeUrl::forSave((string)$data['value'],(string)($data['alias']??''));
-                }elseif($data['alias']!=""){
-					$alias_str = AppModel::createAlias('attribute_value', 'alias', $data['alias'], $id);
-					$attr->alias = "".$last->url_params."-".$alias_str."";
-				}else{
-					$attr->alias = "".$last->url_params."-".$alias."";
-				}
-				
-				/*Url_Alias*/
-				(new UrlAliasRepository())->save((string)$attr->alias, $last_controller, (int)$id);
-				/*Url_Alias*/
-                
+                if ($last->url_params !== '') {
+                    $attr->alias = $data['alias'];
+                    (new UrlAliasRepository())->save((string)$attr->alias, $last_controller, (int)$id);
+                }
                 \R::store($attr);
                 \ishop\Cache::instance()->clear();
                 $_SESSION['success'] = 'Изменения сохранены';
@@ -129,7 +135,7 @@ class FiltrsController extends AppController{
     public function attributeAddAction(){
         if(!empty($_POST)){
             $attr = new FiltrsAttr();
-            $data = $this->normalizeSizeValue($_POST);
+            $data = $this->normalizeFilterValue($_POST);
             $attr->load($data);
 			$attr->getImg();
             if(!$attr->validate($data) || !$attr->checkUnique()){
@@ -137,24 +143,14 @@ class FiltrsController extends AppController{
                 redirect();
             }            
 			if($id = $attr->save('attribute_value', false)){
-                $alias = AppModel::createAlias('attribute_value', 'alias', $data['value'], $id);				
                 $attr = \R::load('attribute_value', $id);
 				$last = \R::load('attribute_group', $attr->attr_group_id);
 				$last_controller = App::upFirstLetter($last->url_params);
 				
-				if(strtolower((string)$last->url_params)==='tiposize'){
-                    $attr->alias=\app\services\TireSizeUrl::forSave((string)$data['value'],(string)($data['alias']??''));
-                }elseif($data['alias']!=""){
-					$alias_str = AppModel::createAlias('attribute_value', 'alias', $data['alias'], $id);
-					$attr->alias = "".$last->url_params."-".$alias_str."";
-				}else{
-					$attr->alias = "".$last->url_params."-".$alias."";
-				}
-				/*Url_Alias*/
-				(new UrlAliasRepository())->save((string)$attr->alias, $last_controller, (int)$id);
-				/*Url_Alias*/	
-				
-                
+                if ($last->url_params !== '') {
+                    $attr->alias = $data['alias'];
+                    (new UrlAliasRepository())->save((string)$attr->alias, $last_controller, (int)$id);
+                }
                 \R::store($attr);
                 \ishop\Cache::instance()->clear();
                 $_SESSION['success'] = 'Атрибут добавлен';

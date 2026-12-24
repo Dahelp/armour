@@ -83,7 +83,10 @@ R::exec("INSERT INTO attribute_value VALUES (10,1,'11.00-20','tiposize-11.00-20'
 R::exec("INSERT INTO url_alias VALUES ('tiposize-11.00-20','Tiposize',10),('marka-ekka','Marka',20),('marka-EKKA.html','Marka',20),('marka-hidden','Marka',30)");
 R::exec("INSERT INTO attribute_value VALUES (40,1,'12.00-20','tiposize-12.00-20','show')");
 R::exec("INSERT INTO url_alias VALUES ('tiposize-12.00-20','Tiposize',40)");
+R::exec("INSERT INTO attribute_value VALUES (50,2,'OLD','marka-marka-old','show')");
+R::exec("INSERT INTO url_alias VALUES ('marka-marka-old','Marka',50)");
 $urls=(new app\services\SitemapGenerator())->collectUrls();
+checkCatalog(!in_array('https://techtires.ru/marka-marka-old',$urls,true),'Repeated brand prefix leaked into sitemap.');
 checkCatalog(in_array('https://techtires.ru/tiposize-11.00-20',$urls,true)&&in_array('https://techtires.ru/marka-ekka',$urls,true),'Canonical filters missing from sitemap.');
 checkCatalog(!in_array('https://techtires.ru/tiposize-12.00-20',$urls,true),'Sizes with only hidden products must not appear in sitemap.');
 foreach($urls as $url)checkCatalog(!str_contains($url,'.html')&&!str_contains($url,'/marka/')&&!str_contains($url,'/tiposize/')&&!str_contains($url,'hidden'),'Sitemap contains a noncanonical or hidden filter URL.');

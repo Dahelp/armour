@@ -52,7 +52,7 @@ class Filter{
     {
 		$normalisedIds = self::normaliseIds($ids);
 		$scope = $normalisedIds === [] ? 'all' : hash('sha256', implode(',', $normalisedIds));
-		return $prefix . ':v2:' . $scope;
+		return $prefix . ':v3:' . $scope;
     }
 
     protected function getHtml(){

@@ -6,6 +6,19 @@ namespace app\services;
 final class FilterUrlCanonicalizer
 {
     public const CONTROLLERS=['tiposize'=>'Tiposize','marka'=>'Marka','protect'=>'Protect','diameter'=>'Diameter','disk'=>'Disk'];
+    public static function withPrefix(string $prefix, string $slug): string
+    {
+        $prefix = strtolower($prefix);
+        if (!preg_match('/^[a-z][a-z0-9_]*$/D', $prefix)) {
+            throw new \InvalidArgumentException('Invalid filter prefix.');
+        }
+        $slug = preg_replace('#^(?:'.preg_quote($prefix, '#').'[-/]+)+#i', '', trim($slug, '/ '));
+        if ($slug === '' || str_contains($slug, '..') || !preg_match('#^[a-z0-9][a-z0-9._*/-]*$#D', $slug)) {
+            throw new \InvalidArgumentException('Invalid filter slug.');
+        }
+        return $prefix.'-'.$slug;
+    }
+
     private static function key(string $path): ?string
     {
         $path=rawurldecode($path);
@@ -23,6 +36,10 @@ final class FilterUrlCanonicalizer
             $prefix=strtolower($row['url_params']);$target=$row['sef'];
             if(!isset(self::CONTROLLERS[$prefix])||!preg_match('#^[a-z0-9][a-z0-9*.\/-]*$#D',$target)||str_ends_with(strtolower($target),'.html')||str_contains($target,'..'))continue;
             $variants=[$row['alias'],$target,$prefix.'-'.$row['value'],$prefix.'/'.$row['value'],$prefix.'/'.$row['alias']];
+            if ($prefix === 'protect' && $target === 'protect-l2-g2') {
+                $variants[] = 'protect-protect-l2-g2-147';
+                $variants[] = 'protect-l2-g2-147';
+            }
             if($prefix==='tiposize') {
                 foreach(['*','х','×'] as $separator) {
                     $variants[]=str_replace('x',$separator,$target);
@@ -40,7 +57,7 @@ final class FilterUrlCanonicalizer
         }
         // Explicit historical aliases take priority over repeated-prefix variants.
         if (!array_key_exists($key, $targets)) {
-            $key = preg_replace('/^(?:tiposize-){2,}/', 'tiposize-', $key);
+            $key = preg_replace('#^([a-z][a-z0-9_]*)[-/](?:\1[-/])+#', '$1-', $key);
         }
         $target=$targets[$key]??null;
         return is_string($target)&&ltrim($path,'/')!==$target?$target:null;
